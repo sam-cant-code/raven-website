@@ -53,8 +53,19 @@
   };
   // which real Raven card each command replies with (none = text only)
   var IMG = { battle_log: "battle_log", leaderboard: "leaderboard_offense", league_stats: "league_stats",
-    top_armies: "top_armies", army_stats: "top_armies", history: "", link: "", track_player: "",
-    promotion_chance: "", help: "" };
+    top_armies: "top_armies", army_stats: "top_armies", history: "history", link: "", track_player: "",
+    promotion_chance: "promotion_chance", help: "" };
+  // replies that are text, with the bot's real wording (sample tag #2PP)
+  var ONLY_YOU = '<p class="ephemeral"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 5C5.6 5 2 12 2 12s3.6 7 10 7 10-7 10-7-3.6-7-10-7Zm0 11a4 4 0 1 1 0-8 4 4 0 0 1 0 8Z"/></svg>Only you can see this</p>';
+  var EXTRA = {
+    link: '<p class="said">Linked #2PP. You now have 1 linked account(s). Run <code>/battle_log</code> without a tag to see it, and switch with the dropdown.</p>' + ONLY_YOU,
+    track_player: '<p class="said">Registered <b>Raven Demo</b> (#2PP). Saved 12 ranked battles from the current log; new ones are picked up every 15 minutes. Use <code>/battle_log</code> to see the image.</p>',
+    help: '<div class="embed"><p class="embed__title">Raven: Clash of Clans ranked stats</p>' +
+      '<p class="embed__field">Start here</p><p>1. <code>/link</code> your account (tag without the #).<br>2. <code>/battle_log</code>: your week&#39;s attacks, defenses, army and group table.<br>3. Legend I, II and III players are tracked automatically. For a lower league, <code>/track_player</code> a tag so its ranked battles are saved.</p>' +
+      '<p class="embed__field">More</p><p><code>/leaderboard</code> trophies, best attackers, best defenders · <code>/league_stats</code> averages, cutoffs, top strategies · <code>/top_armies</code> · <code>/army_stats</code> · <code>/promotion_chance</code> · <code>/history</code></p>' +
+      '<p class="embed__field">Links</p><p><a href="https://discord.com/oauth2/authorize?client_id=1508488252687126620">Add Raven</a> · <a href="https://discord.gg/xsCfDUpZYG">Support server</a> · <a href="privacy.html">Privacy policy</a> · <a href="terms.html">Terms</a></p></div>' + ONLY_YOU
+  };
+  var extra = document.getElementById("cmd-extra");
   var picks = Array.prototype.slice.call(document.querySelectorAll(".picker__item"));
   var used = document.getElementById("cmd-used");
   var out = document.getElementById("cmd-out");
@@ -81,6 +92,8 @@
       meta.textContent = c.meta;
       if (IMG[key]) { shot.src = "assets/img/" + IMG[key] + ".webp"; shot.alt = "What /" + key + " shows"; shot.hidden = false; }
       else { shot.hidden = true; }
+      if (EXTRA[key]) { extra.innerHTML = EXTRA[key]; extra.hidden = false; }
+      else { extra.hidden = true; extra.innerHTML = ""; }
       out.classList.remove("is-out");
     }, 160);
   }
