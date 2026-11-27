@@ -51,38 +51,28 @@
       text: "A short guide to every command, with links to add Raven and join the support server.",
       meta: "Anywhere" }
   };
-  // which real Raven card each command answers with (none = text only), and the one-line help Discord shows
+  // which real Raven card each command answers with (none = text only), and its option
   var IMG = { battle_log: "battle_log", leaderboard: "leaderboard_offense", league_stats: "league_stats",
     top_armies: "top_armies", army_stats: "top_armies", history: "", link: "", track_player: "",
     promotion_chance: "", help: "" };
-  var DESC = { battle_log: "Your ranked week: every attack and defense", leaderboard: "Trophies, best attackers and best defenders",
-    league_stats: "League averages, cutoffs and top strategies", top_armies: "The best attackers and their armies",
-    history: "A player's past weeks", link: "Link your Clash account", track_player: "Save battles below Legend III",
-    promotion_chance: "Would these trophies promote?", army_stats: "The most-used armies", help: "How to use Raven" };
-  var ARGS = { battle_log: "tag", leaderboard: "league start_rank", league_stats: "league", top_armies: "league",
-    history: "tag", link: "tag", track_player: "tag", promotion_chance: "", army_stats: "league", help: "" };
-  var ORDER = ["army_stats", "battle_log", "help", "history", "leaderboard", "league_stats", "link", "promotion_chance",
-    "top_armies", "track_player"];
+  var PARAM = { battle_log: ["tag", "#2PP"], leaderboard: ["league", "Legend III"], league_stats: ["league", "Legend II"],
+    top_armies: ["league", "Legend II"], history: ["tag", "#2PP"], link: ["tag", "#2PP"], track_player: ["tag", "#2PP"],
+    army_stats: ["league", "Legend II"], promotion_chance: null, help: null };
   var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   var picks = Array.prototype.slice.call(document.querySelectorAll(".picker__item"));
+  var form = document.getElementById("cmd-form");
   var input = document.getElementById("cmd-input");
-  var ac = document.getElementById("cmd-ac");
-  var opt = document.getElementById("cmd-opt");
+  var name = document.getElementById("cmd-name");
+  var param = document.getElementById("cmd-param");
+  var pname = document.getElementById("cmd-pname");
+  var hint = document.getElementById("cmd-hint");
   var title = document.getElementById("cmd-title");
   var text = document.getElementById("cmd-text");
   var meta = document.getElementById("cmd-meta");
   var out = document.getElementById("cmd-out");
   var thinking = document.getElementById("cmd-thinking");
   var shot = document.getElementById("cmd-img");
-  var run = 0, matches = [], active = 0;
-
-  function mark(key) {
-    picks.forEach(function (q) {
-      var on = q.getAttribute("data-cmd") === key;
-      q.classList.toggle("is-on", on);
-      q.setAttribute("aria-selected", on ? "true" : "false");
-    });
-  }
+  var current = "battle_log", run = 0;
 
   function answer(key) {
     var me = ++run, c = cmds[key];
@@ -100,93 +90,57 @@
     }, reduce ? 0 : 650);
   }
 
-  // ---- the autocomplete popup ----
-  function query() { return input.value.replace(/^\//, "").trim().toLowerCase().split(/\s+/)[0]; }
-
-  function closeAc() { ac.hidden = true; input.setAttribute("aria-expanded", "false"); matches = []; }
-
-  function renderAc() {
-    var q = query();
-    if (!input.value.startsWith("/") && !q) { closeAc(); return; }
-    var starts = ORDER.filter(function (k) { return k.indexOf(q) === 0; });
-    var inside = ORDER.filter(function (k) { return k.indexOf(q) > 0; });
-    matches = starts.concat(inside);
-    if (!matches.length) { closeAc(); return; }
-    active = Math.min(active, matches.length - 1);
-    var html = '<div class="ac__title">Commands matching /' + (q ? q.replace(/[<>&]/g, "") : "") + "</div>";
-    matches.forEach(function (k, i) {
-      var name = q && k.indexOf(q) !== -1 ? k.replace(q, "<b>" + q + "</b>") : k;
-      html += '<button type="button" class="ac__item' + (i === active ? " is-active" : "") + '" role="option" aria-selected="' +
-        (i === active) + '" data-cmd="' + k + '"><span class="avatar" aria-hidden="true"><img src="assets/img/avatar.webp" alt=""></span>' +
-        '<span class="ac__main"><span class="ac__name">/' + name + (ARGS[k] ? '<span class="ac__args">' + ARGS[k] + "</span>" : "") +
-        '</span><span class="ac__desc">' + DESC[k] + '</span></span><span class="ac__app">Raven</span></button>';
+  // picking a command fills the box with it; only its option is left to type
+  function select(key, focus) {
+    current = key;
+    run++;
+    picks.forEach(function (q) {
+      var on = q.getAttribute("data-cmd") === key;
+      q.classList.toggle("is-on", on);
+      q.setAttribute("aria-selected", on ? "true" : "false");
     });
-    ac.innerHTML = html;
-    ac.hidden = false;
-    input.setAttribute("aria-expanded", "true");
-    var on = ac.querySelector(".is-active");
-    if (on && on.scrollIntoView) on.scrollIntoView({ block: "nearest" });
-  }
-
-  function pick(key) {
-    input.value = "/" + key;
-    opt.textContent = cmds[key].opt;
-    closeAc();
-    mark(key);
-    answer(key);
-  }
-
-  ac.addEventListener("mousedown", function (e) {           // mousedown: before the input loses focus
-    var b = e.target.closest(".ac__item");
-    if (!b) return;
-    e.preventDefault();
-    pick(b.getAttribute("data-cmd"));
-  });
-  input.addEventListener("input", function () { run++; opt.textContent = ""; active = 0; renderAc(); });
-  input.addEventListener("focus", function () { if (input.value && !opt.textContent) renderAc(); });
-  input.addEventListener("blur", function () { setTimeout(closeAc, 100); });
-  input.addEventListener("keydown", function (e) {
-    if (ac.hidden) {
-      if (e.key === "Enter") {
-        e.preventDefault();
-        var k = query();
-        if (cmds[k]) pick(k); else renderAc();
-      }
-      return;
-    }
-    if (e.key === "ArrowDown") { e.preventDefault(); active = (active + 1) % matches.length; renderAc(); }
-    else if (e.key === "ArrowUp") { e.preventDefault(); active = (active - 1 + matches.length) % matches.length; renderAc(); }
-    else if (e.key === "Enter" || e.key === "Tab") { e.preventDefault(); pick(matches[active]); }
-    else if (e.key === "Escape") { closeAc(); }
-  });
-
-  // the list on the left: shows the popup the way typing would, then picks the command
-  function demo(key) {
-    var me = ++run, part = "/" + key.slice(0, Math.min(3, key.length)), k = 0;
-    mark(key);
-    opt.textContent = "";
-    if (reduce) { pick(key); return; }
+    name.textContent = "/" + key;
     input.value = "";
-    (function type() {
-      if (me !== run) return;
-      input.value = part.slice(0, ++k);
-      active = 0;
-      renderAc();
-      if (k < part.length) { setTimeout(type, 90); return; }
-      active = Math.max(0, matches.indexOf(key));
-      renderAc();
-      setTimeout(function () { if (me === run) pick(key); }, 550);
-    })();
+    var p = PARAM[key];
+    if (p) {
+      param.hidden = false;
+      pname.textContent = p[0] + ":";
+      input.placeholder = p[1];
+      input.setAttribute("aria-label", p[0] === "tag" ? "Player tag" : "League");
+      hint.textContent = "Fill in the " + p[0] + " and press Enter.";
+      if (focus) input.focus();
+    } else {
+      param.hidden = true;
+      hint.textContent = "No option needed. Press Enter.";
+      if (focus) form.querySelector(".input__send").focus();
+    }
   }
-  picks.forEach(function (p) {
-    p.addEventListener("click", function () { demo(p.getAttribute("data-cmd")); });
+
+  form.addEventListener("submit", function (e) {
+    e.preventDefault();
+    var p = PARAM[current];
+    if (p && !input.value.trim()) input.value = p[1];      // an empty option uses the example
+    answer(current);
+  });
+  picks.forEach(function (q) {
+    q.addEventListener("click", function () { select(q.getAttribute("data-cmd"), true); });
   });
 
-  // the first time the box scrolls into view, it shows /battle_log once by itself
+  // the first time the box scrolls into view, it fills in a tag and runs /battle_log once by itself
   var box = document.querySelector(".cmdbox");
   if (box && "IntersectionObserver" in window) {
     var once = new IntersectionObserver(function (es) {
-      if (es[0].isIntersecting) { once.disconnect(); if (!input.value) demo("battle_log"); }
+      if (!es[0].isIntersecting) return;
+      once.disconnect();
+      if (input.value || current !== "battle_log") return;
+      if (reduce) { input.value = "#2PP"; answer("battle_log"); return; }
+      var me = run, v = "#2PP", k = 0;
+      (function type() {
+        if (me !== run || document.activeElement === input) return;
+        input.value = v.slice(0, ++k);
+        if (k < v.length) { setTimeout(type, 110); return; }
+        setTimeout(function () { if (me === run) answer("battle_log"); }, 300);
+      })();
     }, { threshold: 0.4 });
     once.observe(box);
   }

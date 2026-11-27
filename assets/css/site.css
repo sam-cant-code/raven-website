@@ -221,25 +221,21 @@ p { margin: 0; color: var(--ink-2); }
 .picker__arg { font: 400 .78rem/1 var(--mono); color: var(--faint); }
 .cmdbox__detail { padding: 28px 32px 24px; display: flex; flex-direction: column; gap: 22px; min-width: 0; min-height: 560px; }
 .reply { flex: 1; }
-.composer { position: relative; }
-.ac {
-  position: absolute; left: 0; right: 0; bottom: calc(100% + 8px); z-index: 5;
-  background: #2b2d31; border-radius: 8px; padding: 8px 0 6px; max-height: 340px; overflow-y: auto;
-  box-shadow: 0 0 0 1px rgba(0,0,0,.25), 0 12px 32px rgba(0,0,0,.45);
+.composer { margin: 0; }
+.input__cmd { flex: none; font: 500 .98rem/1 var(--mono); color: var(--ink); }
+.input__param {
+  display: inline-flex; align-items: center; gap: 0; min-width: 0; flex: 1;
+  background: rgba(88,101,242,.16); border-radius: 4px; padding: 0 0 0 7px; height: 30px;
 }
-.ac__title { font: 700 .7rem/1 var(--body); text-transform: uppercase; letter-spacing: .03em; color: var(--muted); padding: 6px 14px 10px; }
-.ac__item {
-  display: flex; align-items: center; gap: 12px; width: 100%; text-align: left; cursor: pointer;
-  background: transparent; border: 0; color: var(--ink); padding: 8px 14px; font: inherit;
+.input__param[hidden] { display: none; }
+.input__pname { font: 400 .85rem/1 var(--mono); color: #c9cdfb; flex: none; }
+.input__param input { flex: 1; min-width: 4ch; height: 100%; padding: 0 8px 0 6px; }
+.input__send {
+  flex: none; margin-left: auto; border: 0; cursor: pointer; border-radius: 6px; padding: 7px 10px;
+  font: 500 .78rem/1 var(--body); color: var(--ink-2); background: #4e5058; transition: background-color .15s;
 }
-.ac__item.is-active { background: #404249; }
-.ac__item .avatar { width: 22px; height: 22px; }
-.ac__main { display: flex; flex-direction: column; gap: 2px; min-width: 0; flex: 1; }
-.ac__name { font: 500 .92rem/1.2 var(--mono); }
-.ac__name b { font-weight: 600; color: #fff; }
-.ac__args { color: var(--faint); font-weight: 400; margin-left: 6px; }
-.ac__desc { font-size: .8rem; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.ac__app { font-size: .75rem; color: var(--faint); flex: none; }
+.input__send:hover { background: #5c5f68; color: #fff; }
+.composer__hint { font-size: .8rem; color: var(--muted); margin-top: 10px; }
 .input {
   display: flex; align-items: center; gap: 12px; cursor: text;
   background: #383a40; border-radius: 8px; padding: 0 16px; height: 52px;
@@ -370,8 +366,3 @@ details p { padding: 0 0 20px; font-size: .95rem; max-width: 36em; }
   .invite__row .btn { width: 100%; }
 }
 
-/* the option pill sits right after the typed command, as in Discord (browsers that can size inputs to content) */
-@supports (field-sizing: content) {
-  .input input { field-sizing: content; flex: 0 1 auto; min-width: 1ch; }
-  .input::after { content: ""; flex: 1; }
-}

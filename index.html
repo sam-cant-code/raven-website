@@ -210,15 +210,19 @@
             </div>
           </div>
         </div>
-        <div class="composer">
-          <div class="ac" id="cmd-ac" role="listbox" aria-label="Matching commands" hidden></div>
+        <form class="composer" id="cmd-form" autocomplete="off">
           <label class="input" for="cmd-input">
             <span class="input__plus" aria-hidden="true">+</span>
-            <input id="cmd-input" type="text" autocomplete="off" spellcheck="false" placeholder="Type / to see Raven's commands"
-                   aria-label="Try a Raven command" aria-autocomplete="list" aria-controls="cmd-ac" role="combobox" aria-expanded="false">
-            <span class="input__opt" id="cmd-opt"></span>
+            <span class="input__cmd" id="cmd-name">/battle_log</span>
+            <span class="input__param" id="cmd-param">
+              <span class="input__pname" id="cmd-pname">tag:</span>
+              <input id="cmd-input" type="text" spellcheck="false" placeholder="#2PP" aria-label="Player tag">
+            </span>
+            <button class="input__send" type="submit">Enter <span aria-hidden="true">&#8629;</span></button>
           </label>
-        </div>
+          <p class="composer__hint" id="cmd-hint">Pick a command on the left, fill in its option and press Enter.</p>
+        </form>
+      </div>
       </div>
     </div>
   </section>
