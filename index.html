@@ -178,7 +178,7 @@
   <section class="section wrap" id="commands">
     <div class="section__head reveal">
       <p class="eyebrow">Commands</p>
-      <h2>Type a slash. That's the whole manual.</h2>
+      <h2>Every command, and what it shows.</h2>
     </div>
     <div class="cmdbox reveal">
       <div class="picker" role="listbox" aria-label="Raven commands">
@@ -195,34 +195,23 @@
         <button class="picker__item" role="option" aria-selected="false" data-cmd="help"><span class="picker__name">/help</span></button>
       </div>
       <div class="cmdbox__detail">
-        <div class="reply" id="cmd-reply" aria-live="polite">
+        <div class="reply" aria-live="polite">
+          <div class="msg msg--system">
+            <span class="msg__curve" aria-hidden="true"></span>
+            <span class="avatar avatar--xs avatar--user" aria-hidden="true">K</span>
+            <span><b>Kaito</b> used <span class="cmd-pill" id="cmd-used">/battle_log</span></span>
+          </div>
           <div class="msg">
             <span class="avatar" aria-hidden="true"><img src="assets/img/avatar.webp" alt="" width="256" height="256"></span>
-            <div class="msg__main">
+            <div class="msg__main" id="cmd-out">
               <div class="msg__head"><span class="msg__name">Raven</span><span class="badge-app">APP</span><time class="msg__time">Today at 18:42</time></div>
-              <p class="reply__thinking" id="cmd-thinking" hidden>Raven is thinking<span class="dots"><i>.</i><i>.</i><i>.</i></span></p>
-              <div id="cmd-out">
-                <h3 id="cmd-title">Try a command</h3>
-                <p id="cmd-text">Type a slash in the box below, like you would in Discord, and pick a command. Raven answers right here.</p>
-                <img class="reply__img" id="cmd-img" src="assets/img/battle_log.webp" width="1600" height="1210" loading="lazy" alt="" hidden>
-                <p class="cmdbox__meta" id="cmd-meta"></p>
-              </div>
+              <h3 id="cmd-title">Your ranked week as a picture</h3>
+              <p id="cmd-text">Every attack and defense of the week, your averages against the promotion zone, your most-used army, and buttons for your group table and last week. Leave the tag out and it shows your linked account.</p>
+              <img class="reply__img" id="cmd-img" src="assets/img/battle_log.webp" width="1600" height="1210" loading="lazy" alt="What /battle_log shows">
+              <p class="cmdbox__meta" id="cmd-meta">Legend I, II and III · anyone can use it</p>
             </div>
           </div>
         </div>
-        <form class="composer" id="cmd-form" autocomplete="off">
-          <label class="input" for="cmd-input">
-            <span class="input__plus" aria-hidden="true">+</span>
-            <span class="input__cmd" id="cmd-name">/battle_log</span>
-            <span class="input__param" id="cmd-param">
-              <span class="input__pname" id="cmd-pname">tag:</span>
-              <input id="cmd-input" type="text" spellcheck="false" placeholder="#2PP" aria-label="Player tag">
-            </span>
-            <button class="input__send" type="submit">Enter <span aria-hidden="true">&#8629;</span></button>
-          </label>
-          <p class="composer__hint" id="cmd-hint">Pick a command on the left, fill in its option and press Enter.</p>
-        </form>
-      </div>
       </div>
     </div>
   </section>
