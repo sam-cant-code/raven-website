@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en" class="no-js">
+<head>
+<meta charset="utf-8">
+<script>document.documentElement.classList.remove("no-js")</script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Privacy · Raven</title>
+<meta name="description" content="Raven is a free Discord bot that tracks every Legend I, II and III ranked battle in Clash of Clans: battle logs, leaderboards, league stats and top armies.">
+<meta property="og:title" content="Raven · Legend league stats for Discord">
+<meta property="og:description" content="Battle logs, leaderboards, league stats and top armies for every Legend I, II and III player, right inside Discord.">
+<meta property="og:image" content="assets/img/battle_log.webp">
+<meta name="theme-color" content="#111214">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,650;12..96,750&family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/site.css">
+<link rel="icon" href="assets/img/favicon.png" type="image/png">
+<link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
+</head>
+<body>
+
+<header class="nav">
+  <div class="wrap nav__inner">
+    <a class="brand" href="index.html" aria-label="Raven home">
+      <span class="avatar avatar--sm" aria-hidden="true"><img src="assets/img/avatar.webp" alt="" width="256" height="256"></span>
+      <span class="brand__name">Raven</span>
+    </a>
+    <nav class="nav__links" aria-label="Main">
+      <a href="index.html#battle-log">Battle logs</a>
+      <a href="index.html#leaderboards">Leaderboards</a>
+      <a href="index.html#commands">Commands</a>
+      <a href="index.html#faq">FAQ</a>
+    </nav>
+    <a class="btn btn--blurple btn--sm" href="https://discord.com/oauth2/authorize?client_id=1508488252687126620">Add to Discord</a>
+  </div>
+</header>
+
+<main class="legal wrap"><article class="legal__body">
+<h1>Privacy policy</h1>
+<p class="legal__date">Last updated 26 November 2026</p>
+<p>Raven is a free, unofficial Discord bot that shows Clash of Clans ranked-battle stats.</p>
+<h2>What Raven stores</h2>
+<ul>
+<li><strong>Your Discord user ID</strong>, only when you use <code>/link</code> (the Clash accounts you linked) or <code>/track_player</code> (who registered a player). Raven also keeps per-user counts of how often some features are used, to apply cooldowns and limits.</li>
+<li><strong>Command usage statistics</strong>: how many times each command is used per day and in which server, and, to count unique users, a hashed (one-way scrambled) version of your Discord user ID. The hash can't be turned back into your ID.</li>
+<li><strong>Public Clash of Clans data</strong> from Supercell's official API: player tags, names, leagues, trophies and ranked battles.</li>
+</ul>
+<p style="margin-top:14px">Raven does not read your messages, and it does not store your Discord username, your messages or anything about your server.</p>
+<h2>How long it is kept</h2>
+<ul>
+<li>Weekly-league battles and results: 14 days.</li>
+<li>Legend League battles and daily stats: 28 to 35 days.</li>
+<li>Command usage statistics and hashed user IDs: 30 days.</li>
+<li>Linked accounts: until you remove them with <code>/unlink</code>.</li>
+</ul>
+<h2>Sharing</h2>
+<p>Raven does not sell or share data. The images it posts only show public Clash of Clans data.</p>
+<h2>Deleting your data</h2>
+<p>Use <code>/unlink</code> to remove a linked account. To have everything tied to your Discord ID deleted, ask in the <a href="https://discord.gg/xsCfDUpZYG">Raven support server</a> or message the bot owner on Discord (user ID 1401928959133745192).</p>
+</article></main>
+
+<footer class="footer">
+  <div class="wrap footer__inner">
+    <div class="footer__brand">
+      <span class="brand"><span class="avatar avatar--sm" aria-hidden="true"><img src="assets/img/avatar.webp" alt="" width="256" height="256"></span><span class="brand__name">Raven</span></span>
+      <p>Made by caffeine.</p>
+    </div>
+    <nav class="footer__links" aria-label="Footer">
+      <a href="https://discord.com/oauth2/authorize?client_id=1508488252687126620">Add to Discord</a>
+      <a href="https://discord.gg/xsCfDUpZYG">Support server</a>
+      <a href="https://github.com/sam-cant-code/raven-discord-bot">Docs</a>
+      <a href="privacy.html">Privacy</a>
+      <a href="terms.html">Terms</a>
+      <a href="#" class="js-coffee" hidden>Support Raven</a>
+    </nav>
+    <p class="footer__legal">This material is unofficial and is not endorsed by Supercell. For more information see Supercell's Fan Content Policy: <a href="https://www.supercell.com/fan-content-policy">www.supercell.com/fan-content-policy</a>.</p>
+  </div>
+</footer>
+
+</body>
+</html>

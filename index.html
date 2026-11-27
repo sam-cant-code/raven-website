@@ -1,0 +1,275 @@
+<!doctype html>
+<html lang="en" class="no-js">
+<head>
+<meta charset="utf-8">
+<script>document.documentElement.classList.remove("no-js")</script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Raven · Legend league stats for Discord</title>
+<meta name="description" content="Raven is a free Discord bot that tracks every Legend I, II and III ranked battle in Clash of Clans: battle logs, leaderboards, league stats and top armies.">
+<meta property="og:title" content="Raven · Legend league stats for Discord">
+<meta property="og:description" content="Battle logs, leaderboards, league stats and top armies for every Legend I, II and III player, right inside Discord.">
+<meta property="og:image" content="assets/img/battle_log.webp">
+<meta name="theme-color" content="#111214">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,650;12..96,750&family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/site.css">
+<link rel="icon" href="assets/img/favicon.png" type="image/png">
+<link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
+</head>
+<body>
+
+<header class="nav">
+  <div class="wrap nav__inner">
+    <a class="brand" href="#top" aria-label="Raven home">
+      <span class="avatar avatar--sm" aria-hidden="true"><img src="assets/img/avatar.webp" alt="" width="256" height="256"></span>
+      <span class="brand__name">Raven</span>
+    </a>
+    <nav class="nav__links" aria-label="Main">
+      <a href="#battle-log">Battle logs</a>
+      <a href="#leaderboards">Leaderboards</a>
+      <a href="#commands">Commands</a>
+      <a href="#faq">FAQ</a>
+    </nav>
+    <a class="btn btn--blurple btn--sm" href="https://discord.com/oauth2/authorize?client_id=1508488252687126620">Add to Discord</a>
+  </div>
+</header>
+
+<main id="top">
+
+  <!-- HERO: copy left, a real-looking Discord exchange right -->
+  <section class="hero wrap">
+    <div class="hero__copy reveal">
+      <p class="eyebrow">Clash of Clans · Legend leagues</p>
+      <h1>Your ranked week, battle by battle, right in Discord.</h1>
+      <p class="lede">Raven tracks every Legend I, II and III player, over 400,000 of them, and turns their ranked battles into clean cards: battle logs, leaderboards, league stats and the armies the best players use.</p>
+      <div class="hero__actions">
+        <a class="btn btn--blurple" href="https://discord.com/oauth2/authorize?client_id=1508488252687126620">
+          <svg class="btn__icon" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M19.3 5.3A16.5 16.5 0 0 0 15.2 4l-.5 1a15.3 15.3 0 0 0-5.4 0l-.5-1a16.4 16.4 0 0 0-4.1 1.3C2.1 9.2 1.4 13 1.7 16.7a16.6 16.6 0 0 0 5 2.5l1-1.7c-.6-.2-1.2-.5-1.7-.8l.4-.3a11.8 11.8 0 0 0 11.2 0l.4.3-1.7.8 1 1.7a16.5 16.5 0 0 0 5-2.5c.4-4.3-.7-8-3-11.4ZM8.7 14.4c-1 0-1.8-.9-1.8-2s.8-2 1.8-2 1.8.9 1.8 2-.8 2-1.8 2Zm6.6 0c-1 0-1.8-.9-1.8-2s.8-2 1.8-2 1.8.9 1.8 2-.8 2-1.8 2Z"/></svg>
+          Add to Discord
+        </a>
+        <a class="btn btn--ghost" href="#commands">See the commands</a>
+      </div>
+      <p class="hero__note">Free. Works in servers, DMs, or anywhere once you add it to your account.</p>
+    </div>
+
+    <div class="chat reveal" aria-label="Example: someone runs /battle_log and Raven replies">
+      <div class="chat__bar"><span class="chat__hash">#</span> legend-stats</div>
+      <div class="chat__body">
+        <div class="msg msg--system">
+          <span class="msg__curve" aria-hidden="true"></span>
+          <span class="avatar avatar--xs avatar--user" aria-hidden="true">K</span>
+          <span><b>Kaito</b> used <span class="cmd-pill">/battle_log</span></span>
+        </div>
+        <div class="msg">
+          <span class="avatar" aria-hidden="true"><img src="assets/img/avatar.webp" alt="" width="256" height="256"></span>
+          <div class="msg__main">
+            <div class="msg__head"><span class="msg__name">Raven</span><span class="badge-app">APP</span><time class="msg__time">Today at 18:42</time></div>
+            <img class="msg__image" src="assets/img/battle_log.webp" width="1600" height="1210" alt="Raven battle log card: a Legend II week with every attack and defense, averages, pace against the promotion zone and the most-used army">
+            <div class="components">
+              <button class="dbtn" type="button" tabindex="-1">Group table</button>
+              <button class="dbtn" type="button" tabindex="-1">Last week</button>
+              <button class="dbtn" type="button" tabindex="-1">View army</button>
+              <span class="dbtn dbtn--link">Copy army <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M14 3h7v7h-2V6.4l-8.3 8.3-1.4-1.4L17.6 5H14V3ZM5 5h6v2H5v12h12v-6h2v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2Z"/></svg></span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FACTS: a thin ruled strip, only things that are true -->
+  <section class="facts" aria-label="What Raven tracks">
+    <div class="wrap facts__row">
+      <div class="fact"><span class="fact__big">400,000+</span><span class="fact__label">Legend players tracked</span></div>
+      <div class="fact"><span class="fact__big">15 min</span><span class="fact__label">Legend I refresh</span></div>
+      <div class="fact"><span class="fact__big">25 min</span><span class="fact__label">Legend II refresh</span></div>
+      <div class="fact"><span class="fact__big">1 hour</span><span class="fact__label">Legend III refresh</span></div>
+      <div class="fact"><span class="fact__big">Official API</span><span class="fact__label">Never touches your account</span></div>
+    </div>
+  </section>
+
+  <!-- BATTLE LOG: big screenshot with numbered notes beside it -->
+  <section class="section wrap" id="battle-log">
+    <div class="section__head reveal">
+      <p class="eyebrow">/battle_log</p>
+      <h2>Read your whole week in one card.</h2>
+    </div>
+    <div class="parts">
+      <div class="parts__stack">
+        <article class="part reveal">
+          <img src="assets/img/crop_tiles.webp" width="1540" height="304" loading="lazy" alt="Close-up of battle boxes: trophies and stars per battle, gold for 3-star attacks and +40 defenses">
+          <div class="part__text"><span class="part__n">01</span><div><h3>Every attack and defense</h3><p>One box per battle with stars and trophies. Three-star attacks and perfect +40 defenses light up gold.</p></div></div>
+        </article>
+        <article class="part reveal">
+          <img src="assets/img/crop_pace.webp" width="1540" height="152" loading="lazy" alt="Close-up of the attack and defense summaries with the pace bar">
+          <div class="part__text"><span class="part__n">02</span><div><h3>Are you on pace?</h3><p>Your trophies per battle against the players in your group's promotion zone, updated as the week goes.</p></div></div>
+        </article>
+        <article class="part reveal">
+          <img src="assets/img/crop_army.webp" width="1540" height="298" loading="lazy" alt="Close-up of the most-used army: troops, spells, heroes with equipment and pets, Clan Castle">
+          <div class="part__text"><span class="part__n">03</span><div><h3>Your army, ready to copy</h3><p>Your most-used army with heroes, pets and equipment, and a button that opens it in the game.</p></div></div>
+        </article>
+      </div>
+      <article class="part part--tall reveal">
+        <img src="assets/img/group_table.webp" width="1600" height="1600" loading="lazy" alt="A Legend II group table with the promotion line">
+        <div class="part__text"><span class="part__n">04</span><div><h3>Your whole group</h3><p>Everyone in your group by rank, with the promotion line drawn in. Switch to offense or defense, or flip to last week.</p></div></div>
+      </article>
+    </div>
+    <div class="legend1 reveal">
+      <img src="assets/img/legend1_battle_log.webp" width="1600" height="944" loading="lazy" alt="The Legend I daily battle log card">
+      <div class="legend1__text">
+        <h3>Legend I gets its own daily card</h3>
+        <p>Legend I plays by the day, so its card shows today's eight attacks and defenses, your rank and trophies, and where you finished yesterday.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- LEADERBOARDS: best attackers and best defenders, side by side -->
+  <section class="band" id="leaderboards">
+    <div class="wrap">
+      <div class="band__head reveal">
+        <div>
+          <p class="eyebrow">/leaderboard</p>
+          <h2>The week's best attackers and best defenders.</h2>
+        </div>
+        <p>Every Legend league ranked three ways: by trophies like the game, by offense for the players racking up the most attack trophies, and by defense for the bases nobody can crack. One tap hides anyone who had a +40 defense, so disconnects don't count.</p>
+      </div>
+      <div class="boards">
+        <figure class="boardcard reveal">
+          <figcaption><span class="boardcard__title">Best attackers</span><span class="boardcard__sub">Total attack trophies this week</span></figcaption>
+          <img src="assets/img/leaderboard_offense.webp" width="1600" height="1600" loading="lazy" alt="Legend III offense leaderboard: the week's best attackers by total attack trophies">
+        </figure>
+        <figure class="boardcard reveal">
+          <figcaption><span class="boardcard__title">Best defenders</span><span class="boardcard__sub">Trophies per defense, +40 defenses hidden</span></figcaption>
+          <img src="assets/img/leaderboard_defense.webp" width="1600" height="1600" loading="lazy" alt="Legend III defense leaderboard with players who had a +40 defense hidden">
+        </figure>
+      </div>
+      <p class="caption band__foot reveal">Also by trophies, for all 326,100 Legend III players, and for Legend I and II. This week or last week.</p>
+    </div>
+  </section>
+
+  <!-- LEAGUE STATS: one big showcase; TOP ARMIES: image-left split -->
+  <section class="section wrap showcase">
+    <div class="showcase__head reveal">
+      <div>
+        <p class="eyebrow">/league_stats</p>
+        <h2>The league, not just your group.</h2>
+      </div>
+      <p>Promotion cutoffs across every group, the average trophies of players who really played their week, and the strategies the top 100 attackers are running.</p>
+    </div>
+    <figure class="shot showcase__img reveal"><img src="assets/img/league_stats.webp" width="1800" height="1580" loading="lazy" alt="Legend II league stats: players counted, cutoffs, average total trophies and top strategies"></figure>
+    <dl class="showcase__facts reveal">
+      <div><dt>Cutoffs</dt><dd>The lowest and highest promotion line across every group.</dd></div>
+      <div><dt>Real averages</dt><dd>Only players who did all their attacks with at most two 0-star attacks.</dd></div>
+      <div><dt>Top strategies</dt><dd>The main troops and equipment of the 100 best attackers, with 3-star rates.</dd></div>
+    </dl>
+  </section>
+
+  <section class="section wrap armies">
+    <figure class="shot armies__img reveal"><img src="assets/img/top_armies.webp" width="1600" height="1244" loading="lazy" alt="Top 5 attackers with their armies and 3-star rates"></figure>
+    <div class="armies__copy reveal">
+      <p class="eyebrow">/top_armies</p>
+      <h2>Copy what the best are using.</h2>
+      <p>The week's five best attackers, the army each one used most, and how often it three-stars. One tap opens the army in the game.</p>
+    </div>
+  </section>
+
+  <!-- COMMANDS: a Discord message box with the slash-command picker -->
+  <section class="section wrap" id="commands">
+    <div class="section__head reveal">
+      <p class="eyebrow">Commands</p>
+      <h2>Type a slash. That's the whole manual.</h2>
+    </div>
+    <div class="cmdbox reveal">
+      <div class="picker" role="listbox" aria-label="Raven commands">
+        <div class="picker__title">Raven</div>
+        <button class="picker__item is-on" role="option" aria-selected="true" data-cmd="battle_log"><span class="picker__name">/battle_log</span><span class="picker__arg">tag</span></button>
+        <button class="picker__item" role="option" aria-selected="false" data-cmd="leaderboard"><span class="picker__name">/leaderboard</span><span class="picker__arg">league</span></button>
+        <button class="picker__item" role="option" aria-selected="false" data-cmd="league_stats"><span class="picker__name">/league_stats</span><span class="picker__arg">league</span></button>
+        <button class="picker__item" role="option" aria-selected="false" data-cmd="top_armies"><span class="picker__name">/top_armies</span><span class="picker__arg">league</span></button>
+        <button class="picker__item" role="option" aria-selected="false" data-cmd="history"><span class="picker__name">/history</span><span class="picker__arg">tag</span></button>
+        <button class="picker__item" role="option" aria-selected="false" data-cmd="link"><span class="picker__name">/link</span><span class="picker__arg">tag</span></button>
+        <button class="picker__item" role="option" aria-selected="false" data-cmd="track_player"><span class="picker__name">/track_player</span><span class="picker__arg">tag</span></button>
+        <button class="picker__item" role="option" aria-selected="false" data-cmd="promotion_chance"><span class="picker__name">/promotion_chance</span></button>
+        <button class="picker__item" role="option" aria-selected="false" data-cmd="army_stats"><span class="picker__name">/army_stats</span><span class="picker__arg">league</span></button>
+        <button class="picker__item" role="option" aria-selected="false" data-cmd="help"><span class="picker__name">/help</span></button>
+      </div>
+      <div class="cmdbox__detail" aria-live="polite">
+        <div class="input"><span class="input__slash" id="cmd-typed">/battle_log</span><span class="input__opt" id="cmd-opt">tag: #2PP</span><span class="caret" aria-hidden="true"></span></div>
+        <h3 id="cmd-title">Your ranked week as a picture</h3>
+        <p id="cmd-text">Every attack and defense of the week, your averages against the promotion zone, your most-used army, and buttons for your group table and last week. Leave the tag out and it shows your linked account.</p>
+        <p class="cmdbox__meta" id="cmd-meta">Legend I, II and III · anyone can use it</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- HOW IT WORKS + FAQ: plain editorial text, no cards -->
+  <section class="section wrap split" id="faq">
+    <div class="split__left reveal">
+      <p class="eyebrow">How it works</p>
+      <h2>Built on the official API. Nothing else.</h2>
+      <p>Raven reads public ranked data through Supercell's official Clash of Clans API: the same battles, leagues and trophies anyone can look up. It never logs into the game and can't touch your account.</p>
+      <p>It doesn't read your messages. It only keeps your Discord ID if you link an account or register a player. <a href="privacy.html">Privacy policy</a>.</p>
+    </div>
+    <div class="split__right reveal">
+      <details>
+        <summary>Do I need to link my account?</summary>
+        <p>No. Every Legend I, II and III player is tracked automatically, so <code>/battle_log #TAG</code> works for anyone. Linking just saves you typing your tag and lets you switch between accounts.</p>
+      </details>
+      <details>
+        <summary>Where do I find my player tag?</summary>
+        <p>Tap your name in the game to open your profile. The tag starts with # and sits under your name.</p>
+      </details>
+      <details>
+        <summary>Why are some of my battles missing?</summary>
+        <p>The game only keeps your most recent battles. Raven saves them as it checks players, but battles from before a player was first tracked can't be recovered.</p>
+      </details>
+      <details>
+        <summary>How many players get promoted?</summary>
+        <p>Per group: Legend II promotes the top 3% and demotes the bottom 15%. Legend III promotes the top 5% and demotes the bottom 15%.</p>
+      </details>
+      <details>
+        <summary>Is Raven free?</summary>
+        <p>Yes, every command is free.</p>
+      </details>
+    </div>
+  </section>
+
+  <!-- CTA: a Discord invite card -->
+  <section class="section wrap invite-wrap">
+    <div class="invite reveal">
+      <p class="invite__label">You've been invited to add an app</p>
+      <div class="invite__row">
+        <span class="avatar avatar--lg" aria-hidden="true"><img src="assets/img/avatar.webp" alt="" width="256" height="256"></span>
+        <div class="invite__who">
+          <span class="invite__name">Raven <span class="badge-app">APP</span></span>
+          <span class="invite__sub">Legend league stats for Clash of Clans</span>
+        </div>
+        <a class="btn btn--green" href="https://discord.com/oauth2/authorize?client_id=1508488252687126620">Add App</a>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="footer">
+  <div class="wrap footer__inner">
+    <div class="footer__brand">
+      <span class="brand"><span class="avatar avatar--sm" aria-hidden="true"><img src="assets/img/avatar.webp" alt="" width="256" height="256"></span><span class="brand__name">Raven</span></span>
+      <p>Made by caffeine.</p>
+    </div>
+    <nav class="footer__links" aria-label="Footer">
+      <a href="https://discord.com/oauth2/authorize?client_id=1508488252687126620">Add to Discord</a>
+      <a href="https://discord.gg/xsCfDUpZYG">Support server</a>
+      <a href="https://github.com/sam-cant-code/raven-discord-bot">Docs</a>
+      <a href="privacy.html">Privacy</a>
+      <a href="terms.html">Terms</a>
+      <a href="#" class="js-coffee" hidden>Support Raven</a>
+    </nav>
+    <p class="footer__legal">This material is unofficial and is not endorsed by Supercell. For more information see Supercell's Fan Content Policy: <a href="https://www.supercell.com/fan-content-policy">www.supercell.com/fan-content-policy</a>.</p>
+  </div>
+</footer>
+
+<script src="assets/js/site.js" defer></script>
+</body>
+</html>
