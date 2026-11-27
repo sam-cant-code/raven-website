@@ -51,28 +51,98 @@
       text: "A short guide to every command, with links to add Raven and join the support server.",
       meta: "Anywhere" }
   };
-  var picks = document.querySelectorAll(".picker__item");
-  var typed = document.getElementById("cmd-typed");
+  // which real Raven card each command answers with (none = text only)
+  var IMG = { battle_log: "battle_log", leaderboard: "leaderboard_offense", league_stats: "league_stats",
+    top_armies: "top_armies", army_stats: "top_armies", history: "", link: "", track_player: "",
+    promotion_chance: "", help: "" };
+  var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var picks = Array.prototype.slice.call(document.querySelectorAll(".picker__item"));
+  var input = document.getElementById("cmd-input");
   var opt = document.getElementById("cmd-opt");
   var title = document.getElementById("cmd-title");
   var text = document.getElementById("cmd-text");
   var meta = document.getElementById("cmd-meta");
-  picks.forEach(function (p) {
-    p.addEventListener("click", function () {
-      var key = p.getAttribute("data-cmd");
-      var c = cmds[key];
-      picks.forEach(function (q) {
-        var on = q === p;
-        q.classList.toggle("is-on", on);
-        q.setAttribute("aria-selected", on ? "true" : "false");
-      });
-      typed.textContent = "/" + key;
-      opt.textContent = c.opt;
+  var out = document.getElementById("cmd-out");
+  var thinking = document.getElementById("cmd-thinking");
+  var shot = document.getElementById("cmd-img");
+  var run = 0;                      // cancels an older typing/answer when a new command starts
+
+  function mark(key) {
+    picks.forEach(function (q) {
+      var on = q.getAttribute("data-cmd") === key;
+      q.classList.toggle("is-on", on);
+      q.setAttribute("aria-selected", on ? "true" : "false");
+    });
+  }
+
+  function answer(key, me) {
+    var c = cmds[key];
+    out.classList.add("is-out");
+    thinking.hidden = false;
+    setTimeout(function () {
+      if (me !== run) return;
+      thinking.hidden = true;
       title.textContent = c.title;
       text.textContent = c.text;
       meta.textContent = c.meta;
-    });
+      if (IMG[key]) { shot.src = "assets/img/" + IMG[key] + ".webp"; shot.alt = "What /" + key + " shows"; shot.hidden = false; }
+      else { shot.hidden = true; }
+      out.classList.remove("is-out");
+    }, reduce ? 0 : 650);
+  }
+
+  function choose(key) {
+    var me = ++run;
+    var c = cmds[key];
+    mark(key);
+    showAll();
+    opt.textContent = "";
+    var full = "/" + key, k = 0;
+    if (reduce) { input.value = full; opt.textContent = c.opt; answer(key, me); return; }
+    input.value = "";
+    (function type() {
+      if (me !== run) return;
+      input.value = full.slice(0, ++k);
+      if (k < full.length) { setTimeout(type, 28); return; }
+      opt.textContent = c.opt;
+      answer(key, me);
+    })();
+  }
+
+  function showAll() { picks.forEach(function (q) { q.classList.remove("is-hidden"); }); }
+
+  picks.forEach(function (p) {
+    p.addEventListener("click", function () { choose(p.getAttribute("data-cmd")); });
   });
+
+  // typing in the box filters the list like Discord's autocomplete; Enter runs the first match
+  input.addEventListener("input", function () {
+    run++;
+    opt.textContent = "";
+    var q = input.value.trim().replace(/^\//, "").toLowerCase().split(/\s+/)[0];
+    var first = null;
+    picks.forEach(function (p) {
+      var hit = p.getAttribute("data-cmd").indexOf(q) !== -1;
+      p.classList.toggle("is-hidden", !hit);
+      if (hit && !first) first = p;
+    });
+    if (first) mark(first.getAttribute("data-cmd"));
+  });
+  input.addEventListener("keydown", function (e) {
+    if (e.key !== "Enter") return;
+    e.preventDefault();
+    var first = picks.filter(function (p) { return !p.classList.contains("is-hidden"); })[0];
+    if (first) choose(first.getAttribute("data-cmd"));
+  });
+
+  // first time the box scrolls into view, it types /battle_log by itself once
+  var box = document.querySelector(".cmdbox");
+  if (box && "IntersectionObserver" in window) {
+    var once = new IntersectionObserver(function (es) {
+      if (es[0].isIntersecting) { once.disconnect(); if (!input.value) choose("battle_log"); }
+    }, { threshold: 0.4 });
+    once.observe(box);
+  }
 
   // ---- support link ----
   if (COFFEE_URL) {

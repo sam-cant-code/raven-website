@@ -194,11 +194,27 @@
         <button class="picker__item" role="option" aria-selected="false" data-cmd="army_stats"><span class="picker__name">/army_stats</span><span class="picker__arg">league</span></button>
         <button class="picker__item" role="option" aria-selected="false" data-cmd="help"><span class="picker__name">/help</span></button>
       </div>
-      <div class="cmdbox__detail" aria-live="polite">
-        <div class="input"><span class="input__slash" id="cmd-typed">/battle_log</span><span class="input__opt" id="cmd-opt">tag: #2PP</span><span class="caret" aria-hidden="true"></span></div>
-        <h3 id="cmd-title">Your ranked week as a picture</h3>
-        <p id="cmd-text">Every attack and defense of the week, your averages against the promotion zone, your most-used army, and buttons for your group table and last week. Leave the tag out and it shows your linked account.</p>
-        <p class="cmdbox__meta" id="cmd-meta">Legend I, II and III · anyone can use it</p>
+      <div class="cmdbox__detail">
+        <label class="input" for="cmd-input">
+          <span class="input__plus" aria-hidden="true">+</span>
+          <input id="cmd-input" type="text" autocomplete="off" spellcheck="false" placeholder="Type / to try a command" aria-label="Try a Raven command">
+          <span class="input__opt" id="cmd-opt"></span>
+        </label>
+        <div class="reply" id="cmd-reply" aria-live="polite">
+          <div class="msg">
+            <span class="avatar" aria-hidden="true"><img src="assets/img/avatar.webp" alt="" width="256" height="256"></span>
+            <div class="msg__main">
+              <div class="msg__head"><span class="msg__name">Raven</span><span class="badge-app">APP</span><time class="msg__time">Today at 18:42</time></div>
+              <p class="reply__thinking" id="cmd-thinking" hidden>Raven is thinking<span class="dots"><i>.</i><i>.</i><i>.</i></span></p>
+              <div id="cmd-out">
+                <h3 id="cmd-title">Your ranked week as a picture</h3>
+                <p id="cmd-text">Every attack and defense of the week, your averages against the promotion zone, your most-used army, and buttons for your group table and last week. Leave the tag out and it shows your linked account.</p>
+                <img class="reply__img" id="cmd-img" src="assets/img/battle_log.webp" width="1600" height="1210" loading="lazy" alt="What /battle_log shows">
+                <p class="cmdbox__meta" id="cmd-meta">Legend I, II and III · anyone can use it</p>
+              </div>
+            </div>
+          </div>
+        </div>
       </div>
     </div>
   </section>
