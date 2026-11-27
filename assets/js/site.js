@@ -3,7 +3,7 @@
   "use strict";
 
   // Paste the Buy Me a Coffee link here when it exists; the footer link stays hidden until then.
-  var COFFEE_URL = "";
+  var COFFEE_URL = "https://buymeacoffee.com/caffeine123";
 
   // ---- entrance reveals (content is visible without JS; see .no-js in the CSS) ----
   var items = document.querySelectorAll(".reveal");
