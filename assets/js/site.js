@@ -22,9 +22,9 @@
   var cmds = {
     battle_log: { opt: "tag: #2PP", title: "Your ranked week as a picture",
       text: "Every attack and defense of the week, your averages against the promotion zone, your most-used army, and buttons for your group table and last week. Leave the tag out and it shows your linked account.",
-      meta: "Legend I, II and III · anyone can use it" },
+      meta: "Every league · anyone can use it" },
     leaderboard: { opt: "league: Legend III", title: "Every Legend league, ranked",
-      text: "Trophies, offense or defense, this week or last week, with page buttons and “go to rank or player”. The defense board can hide anyone who had a +40 defense.",
+      text: "Trophies, offense or defense, for any day of the Legend I season or the last weeks of Legend II and III, with page buttons and “go to rank or player”. The defense board can hide anyone who had a +40 defense.",
       meta: "Legend I, II and III" },
     league_stats: { opt: "league: Legend II", title: "The whole league at a glance",
       text: "Players counted, promotion cutoffs across every group, the average trophies of players who really played their week, the top strategies and a promotion chance map.",
@@ -38,32 +38,35 @@
     link: { opt: "tag: #2PP", title: "Your accounts, one tap away",
       text: "Link up to 20 accounts to your Discord user. /battle_log then opens your card without a tag, with a list to switch between accounts. /unlink removes one.",
       meta: "Optional" },
-    track_player: { opt: "tag: #2PP", title: "Save battles below Legend III",
-      text: "Legend I, II and III are saved automatically. For a player in a lower league, this keeps every ranked battle from now on. Up to 5 players per person.",
-      meta: "Leagues below Legend III" },
+    profile: { opt: "tag: #2PP", title: "A player on one card",
+      text: "This week, league history, ranked record and favourite army, plus how upgraded the account is: heroes, pets, equipment, laboratory, buildings and walls.",
+      meta: "Any player" },
+    village: { opt: "", title: "Add your buildings and walls",
+      text: "Copy your village data in the game's settings and paste it, or attach it as a file. Your profile card then shows your buildings and walls too.",
+      meta: "Linked accounts" },
     promotion_chance: { opt: "", title: "Would these numbers promote?",
-      text: "Type attack and defense trophies and see how often players with those numbers promoted in Legend II.",
-      meta: "Legend II" },
-    army_stats: { opt: "league: Legend II", title: "The most-used armies",
-      text: "The armies players use most, how many players use each one, copy links, and the top five attackers.",
-      meta: "Legend I, Legend II, or all Legend leagues" },
+      text: "A map of attack and defense trophies: how often players with those numbers promoted, with your own square marked.",
+      meta: "Legend II and III" },
+    army_stats: { opt: "league: Legend II", title: "The army meta",
+      text: "Every army type with its share of attacks, 3-star rate and best player. Sort by usage or 3-star rate, filter by any item, and copy an army.",
+      meta: "Legend I, II and III" },
     help: { opt: "", title: "Everything, inside Discord",
       text: "A short guide to every command, with links to add Raven and join the support server.",
       meta: "Anywhere" }
   };
   // which real Raven card each command replies with (none = text only)
   var IMG = { battle_log: "battle_log", leaderboard: "leaderboard_offense", league_stats: "league_stats",
-    top_armies: "top_armies", army_stats: "top_armies", history: "history", link: "", track_player: "",
+    top_armies: "top_armies", army_stats: "top_armies", history: "history", link: "", profile: "profile", village: "",
     promotion_chance: "promotion_chance", help: "" };
   // replies that are text, with the bot's real wording (sample tag #2PP)
   var ONLY_YOU = '<p class="ephemeral"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 5C5.6 5 2 12 2 12s3.6 7 10 7 10-7 10-7-3.6-7-10-7Zm0 11a4 4 0 1 1 0-8 4 4 0 0 1 0 8Z"/></svg>Only you can see this</p>';
   var EXTRA = {
     link: '<p class="said">Linked #2PP. You now have 1 linked account(s). Run <code>/battle_log</code> without a tag to see it, and switch with the dropdown.</p>' + ONLY_YOU,
-    track_player: '<p class="said">Registered <b>Raven Demo</b> (#2PP). Saved 12 ranked battles from the current log; new ones are picked up every 15 minutes. Use <code>/battle_log</code> to see the image.</p>',
+    village: '<p class="said">Saved the village of <b>Raven Demo</b> (Town Hall 18): Buildings <b>84%</b> · Walls <b>52%</b>.<br>It&#39;s on your <code>/profile</code> card now. Upload again after upgrading to update it.</p>' + ONLY_YOU,
     help: '<div class="embed"><p class="embed__title">Raven: Clash of Clans ranked stats</p>' +
-      '<p class="embed__field">Start here</p><p>1. <code>/link</code> your account (tag without the #).<br>2. <code>/battle_log</code>: your week&#39;s attacks, defenses, army and group table.<br>3. Legend I, II and III players are tracked automatically. For a lower league, <code>/track_player</code> a tag so its ranked battles are saved.</p>' +
-      '<p class="embed__field">More</p><p><code>/leaderboard</code> trophies, best attackers, best defenders · <code>/league_stats</code> averages, cutoffs, top strategies · <code>/top_armies</code> · <code>/army_stats</code> · <code>/promotion_chance</code> · <code>/history</code></p>' +
-      '<p class="embed__field">Links</p><p><a href="https://discord.com/oauth2/authorize?client_id=1508488252687126620">Add Raven</a> · <a href="https://discord.gg/xsCfDUpZYG">Support server</a> · <a href="privacy.html">Privacy policy</a> · <a href="terms.html">Terms</a></p></div>' + ONLY_YOU
+      '<p class="embed__field">Start here</p><p>1. <code>/link</code> your account (tag without the #).<br>2. <code>/battle_log</code>: your week&#39;s attacks, defenses, army and group table.<br>3. That&#39;s it. Legend I, II and III are followed automatically, and in lower leagues your linked account&#39;s battles are saved too.</p>' +
+      '<p class="embed__field">More</p><p><code>/leaderboard</code> trophies, best attackers, best defenders · <code>/league_stats</code> averages, cutoffs, top strategies · <code>/top_armies</code> · <code>/army_stats</code> · <code>/promotion_chance</code> · <code>/profile</code> · <code>/history</code></p>' +
+      '<p class="embed__field">Links</p><p><a href="https://discord.com/oauth2/authorize?client_id=1508488252687126620">Add Raven</a> · <a href="https://discord.gg/dnsnMEA8Y4">Support server</a> · <a href="privacy.html">Privacy policy</a> · <a href="terms.html">Terms</a></p></div>' + ONLY_YOU
   };
   var extra = document.getElementById("cmd-extra");
   var picks = Array.prototype.slice.call(document.querySelectorAll(".picker__item"));

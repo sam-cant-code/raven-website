@@ -147,7 +147,7 @@
           <img src="assets/img/leaderboard_defense.webp" width="1600" height="1600" loading="lazy" alt="Legend III defense leaderboard with players who had a +40 defense hidden">
         </figure>
       </div>
-      <p class="caption band__foot reveal">Also by trophies, for all 326,100 Legend III players, and for Legend I and II. This week or last week.</p>
+      <p class="caption band__foot reveal">Also by trophies, for all 326,100 Legend III players, and for Legend I and II. Legend I: any day of the season.</p>
     </div>
   </section>
 
@@ -192,7 +192,8 @@
         <button class="picker__item" role="option" aria-selected="false" data-cmd="top_armies"><span class="picker__name">/top_armies</span><span class="picker__arg">league</span></button>
         <button class="picker__item" role="option" aria-selected="false" data-cmd="history"><span class="picker__name">/history</span><span class="picker__arg">tag</span></button>
         <button class="picker__item" role="option" aria-selected="false" data-cmd="link"><span class="picker__name">/link</span><span class="picker__arg">tag</span></button>
-        <button class="picker__item" role="option" aria-selected="false" data-cmd="track_player"><span class="picker__name">/track_player</span><span class="picker__arg">tag</span></button>
+        <button class="picker__item" role="option" aria-selected="false" data-cmd="profile"><span class="picker__name">/profile</span><span class="picker__arg">tag</span></button>
+        <button class="picker__item" role="option" aria-selected="false" data-cmd="village"><span class="picker__name">/village</span></button>
         <button class="picker__item" role="option" aria-selected="false" data-cmd="promotion_chance"><span class="picker__name">/promotion_chance</span></button>
         <button class="picker__item" role="option" aria-selected="false" data-cmd="army_stats"><span class="picker__name">/army_stats</span><span class="picker__arg">league</span></button>
         <button class="picker__item" role="option" aria-selected="false" data-cmd="help"><span class="picker__name">/help</span></button>
@@ -212,7 +213,7 @@
               <p id="cmd-text">Every attack and defense of the week, your averages against the promotion zone, your most-used army, and buttons for your group table and last week. Leave the tag out and it shows your linked account.</p>
               <div class="reply__extra" id="cmd-extra" hidden></div>
               <img class="reply__img" id="cmd-img" src="assets/img/battle_log.webp" width="1600" height="1210" loading="lazy" alt="What /battle_log shows">
-              <p class="cmdbox__meta" id="cmd-meta">Legend I, II and III · anyone can use it</p>
+              <p class="cmdbox__meta" id="cmd-meta">Every league · anyone can use it</p>
             </div>
           </div>
         </div>
@@ -226,12 +227,12 @@
       <p class="eyebrow">How it works</p>
       <h2>Built on the official API. Nothing else.</h2>
       <p>Raven reads public ranked data through Supercell's official Clash of Clans API: the same battles, leagues and trophies anyone can look up. It never logs into the game and can't touch your account.</p>
-      <p>It doesn't read your messages. It only keeps your Discord ID if you link an account or register a player. <a href="privacy.html">Privacy policy</a>.</p>
+      <p>It doesn't read your messages. What it stores, and for how long, is in the <a href="privacy.html">privacy policy</a>.</p>
     </div>
     <div class="split__right reveal">
       <details>
         <summary>Do I need to link my account?</summary>
-        <p>No. Every Legend I, II and III player is tracked automatically, so <code>/battle_log #TAG</code> works for anyone. Linking just saves you typing your tag and lets you switch between accounts.</p>
+        <p>No. Every Legend I, II and III player is tracked automatically, so <code>/battle_log #TAG</code> works for anyone. Linking saves you typing your tag and lets you switch between accounts. Below Legend III, Raven also saves the battles of linked accounts, so your card stays complete.</p>
       </details>
       <details>
         <summary>Where do I find my player tag?</summary>
@@ -239,7 +240,7 @@
       </details>
       <details>
         <summary>Why are some of my battles missing?</summary>
-        <p>The game only keeps your most recent battles. Raven saves them as it checks players, but battles from before a player was first tracked can't be recovered.</p>
+        <p>The game only lists your last 50 battles, normal ones included. Raven saves Legend players' battles, and those of linked accounts in lower leagues, as it checks them. Battles from before that can't be recovered.</p>
       </details>
       <details>
         <summary>How many players get promoted?</summary>
@@ -277,7 +278,7 @@
     </div>
     <nav class="footer__links" aria-label="Footer">
       <a href="https://discord.com/oauth2/authorize?client_id=1508488252687126620">Add to Discord</a>
-      <a href="https://discord.gg/xsCfDUpZYG">Support server</a>
+      <a href="https://discord.gg/dnsnMEA8Y4">Support server</a>
       <a href="https://github.com/sam-cant-code/raven-discord-bot">Docs</a>
       <a href="privacy.html">Privacy</a>
       <a href="terms.html">Terms</a>
@@ -287,6 +288,6 @@
   </div>
 </footer>
 
-<script src="assets/js/site.js" defer></script>
+<script src="assets/js/site.js?v=20261212" defer></script>
 </body>
 </html>

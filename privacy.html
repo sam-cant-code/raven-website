@@ -37,26 +37,32 @@
 
 <main class="legal wrap"><article class="legal__body">
 <h1>Privacy policy</h1>
-<p class="legal__date">Last updated 26 November 2026</p>
+<p class="legal__date">Last updated 12 December 2026</p>
 <p>Raven is a free, unofficial Discord bot that shows Clash of Clans ranked-battle stats.</p>
 <h2>What Raven stores</h2>
 <ul>
-<li><strong>Your Discord user ID</strong>, only when you use <code>/link</code> (the Clash accounts you linked) or <code>/track_player</code> (who registered a player). Raven also keeps per-user counts of how often some features are used, to apply cooldowns and limits.</li>
-<li><strong>Command usage statistics</strong>: how many times each command is used per day and in which server, and, to count unique users, a hashed (one-way scrambled) version of your Discord user ID. The hash can't be turned back into your ID.</li>
-<li><strong>Public Clash of Clans data</strong> from Supercell's official API: player tags, names, leagues, trophies and ranked battles.</li>
+<li><strong>Your Discord user ID</strong>, when you use <code>/link</code> (the Clash accounts you linked), are added to a server leaderboard, or look up a player (your latest searches, to suggest them again). Raven also keeps per-user counts of how often some features are used, to apply cooldowns and limits.</li>
+<li><strong>Server leaderboards</strong>: for a server that sets one up, the server's and channel's IDs, the board's name and who created it; for each member on it, their Discord user ID, display name, the link to their avatar and the Clash accounts shown.</li>
+<li><strong>Village totals</strong>, only when you use <code>/village</code>: how far your buildings and walls are upgraded, your Town Hall level and the date. The village data you paste or attach is read once and not stored.</li>
+<li><strong>Command usage statistics</strong>: how many times each command is used per day and where (which server, or whether it was in a direct message with Raven or another DM or group chat). No message content is stored. To count unique users, Raven also keeps a hashed (one-way scrambled) version of your Discord user ID. The hash can't be turned back into your ID.</li>
+<li><strong>Public Clash of Clans data</strong> from Supercell's official API: player tags, names (and earlier names Raven has seen), leagues, trophies and ranked battles.</li>
 </ul>
-<p style="margin-top:14px">Raven does not read your messages, and it does not store your Discord username, your messages or anything about your server.</p>
+<p style="margin-top:14px">Raven does not read or store your messages. Apart from server leaderboards and the command statistics above, it stores nothing about your server or your Discord profile.</p>
 <h2>How long it is kept</h2>
 <ul>
-<li>Weekly-league battles and results: 14 days.</li>
-<li>Legend League battles and daily stats: 28 to 35 days.</li>
+<li>Weekly-league battles and results: 14 days. Below Legend III, only for linked accounts and their group's list of names and trophies; what was saved of anyone else is deleted when their week ends.</li>
+<li>Legend League battles and daily stats: 28–35 days.</li>
 <li>Command usage statistics and hashed user IDs: 30 days.</li>
+<li>Player tags and names, with earlier names: as long as Raven has other data about the player.</li>
+<li>Village totals: 180 days, or until you upload again.</li>
+<li>Your latest player searches: 30 days.</li>
 <li>Linked accounts: until you remove them with <code>/unlink</code>.</li>
+<li>Server leaderboards: until an admin removes you from the board or removes the board.</li>
 </ul>
 <h2>Sharing</h2>
 <p>Raven does not sell or share data. The images it posts only show public Clash of Clans data.</p>
 <h2>Deleting your data</h2>
-<p>Use <code>/unlink</code> to remove a linked account. To have everything tied to your Discord ID deleted, ask in the <a href="https://discord.gg/xsCfDUpZYG">Raven support server</a> or message the bot owner on Discord (user ID 1401928959133745192).</p>
+<p>Use <code>/unlink</code> to remove a linked account. To have everything tied to your Discord ID deleted, ask in the Raven support server (<a href="https://discord.gg/dnsnMEA8Y4">discord.gg/dnsnMEA8Y4</a>) or message the bot owner on Discord (user ID 1401928959133745192).</p>
 </article></main>
 
 <footer class="footer">
@@ -67,7 +73,7 @@
     </div>
     <nav class="footer__links" aria-label="Footer">
       <a href="https://discord.com/oauth2/authorize?client_id=1508488252687126620">Add to Discord</a>
-      <a href="https://discord.gg/xsCfDUpZYG">Support server</a>
+      <a href="https://discord.gg/dnsnMEA8Y4">Support server</a>
       <a href="https://github.com/sam-cant-code/raven-discord-bot">Docs</a>
       <a href="privacy.html">Privacy</a>
       <a href="terms.html">Terms</a>
