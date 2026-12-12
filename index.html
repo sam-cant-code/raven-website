@@ -8,7 +8,7 @@
 <meta name="description" content="Raven is a free Discord bot that tracks every Legend I, II and III ranked battle in Clash of Clans: battle logs, leaderboards, league stats and top armies.">
 <meta property="og:title" content="Raven · Legend league stats for Discord">
 <meta property="og:description" content="Battle logs, leaderboards, league stats and top armies for every Legend I, II and III player, right inside Discord.">
-<meta property="og:image" content="https://ravenclashbot.netlify.app/assets/img/battle_log.webp">
+<meta property="og:image" content="https://ravenclashbot.netlify.app/assets/img/battle_log.webp?v=2">
 <meta property="og:url" content="https://ravenclashbot.netlify.app/">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="canonical" href="https://ravenclashbot.netlify.app/">
@@ -16,7 +16,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,650;12..96,750&family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/css/site.css">
+<link rel="stylesheet" href="assets/css/site.css?v=20261213">
 <link rel="icon" href="assets/img/favicon.png" type="image/png">
 <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
 </head>
@@ -30,7 +30,10 @@
     </a>
     <nav class="nav__links" aria-label="Main">
       <a href="#battle-log">Battle logs</a>
+      <a href="#profile">Profile</a>
       <a href="#leaderboards">Leaderboards</a>
+      <a href="#server">For servers</a>
+      <a href="#armies">Armies</a>
       <a href="#commands">Commands</a>
       <a href="#faq">FAQ</a>
     </nav>
@@ -68,12 +71,13 @@
           <span class="avatar" aria-hidden="true"><img src="assets/img/avatar.webp" alt="" width="256" height="256"></span>
           <div class="msg__main">
             <div class="msg__head"><span class="msg__name">Raven</span><span class="badge-app">APP</span><time class="msg__time">Today at 18:42</time></div>
-            <img class="msg__image" src="assets/img/battle_log.webp" width="1600" height="1210" alt="Raven battle log card: a Legend II week with every attack and defense, averages, pace against the promotion zone and the most-used army">
+            <img class="msg__image" src="assets/img/battle_log.webp?v=2" width="1600" height="1210" alt="Raven battle log card: a Legend II week with every attack and defense, averages, pace against the promotion zone and the most-used army">
             <div class="components">
               <button class="dbtn" type="button" tabindex="-1">Group table</button>
               <button class="dbtn" type="button" tabindex="-1">Last week</button>
               <button class="dbtn" type="button" tabindex="-1">View army</button>
               <span class="dbtn dbtn--link">Copy army <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M14 3h7v7h-2V6.4l-8.3 8.3-1.4-1.4L17.6 5H14V3ZM5 5h6v2H5v12h12v-6h2v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2Z"/></svg></span>
+              <button class="dbtn dbtn--primary" type="button" tabindex="-1">Projected final rank (beta)</button>
             </div>
           </div>
         </div>
@@ -97,34 +101,68 @@
     <div class="section__head reveal">
       <p class="eyebrow">/battle_log</p>
       <h2>Read your whole week in one card.</h2>
+      <p class="section__sub">It works in every ranked league. In Legend I, II and III everyone's battles are already saved.</p>
     </div>
     <div class="parts">
       <div class="parts__stack">
         <article class="part reveal">
-          <img src="assets/img/crop_tiles.webp" width="1540" height="304" loading="lazy" alt="Close-up of battle boxes: trophies and stars per battle, gold for 3-star attacks and +40 defenses">
+          <img src="assets/img/crop_tiles.webp?v=2" width="1540" height="306" loading="lazy" alt="Close-up of battle boxes: trophies and stars per battle, gold for 3-star attacks and +40 defenses">
           <div class="part__text"><span class="part__n">01</span><div><h3>Every attack and defense</h3><p>One box per battle with stars and trophies. Three-star attacks and perfect +40 defenses light up gold.</p></div></div>
         </article>
         <article class="part reveal">
-          <img src="assets/img/crop_pace.webp" width="1540" height="152" loading="lazy" alt="Close-up of the attack and defense summaries with the pace bar">
+          <img src="assets/img/crop_pace.webp?v=2" width="1540" height="164" loading="lazy" alt="Close-up of the attack and defense summaries with the pace bar">
           <div class="part__text"><span class="part__n">02</span><div><h3>Are you on pace?</h3><p>Your trophies per battle against the players in your group's promotion zone, updated as the week goes.</p></div></div>
         </article>
         <article class="part reveal">
-          <img src="assets/img/crop_army.webp" width="1540" height="298" loading="lazy" alt="Close-up of the most-used army: troops, spells, heroes with equipment and pets, Clan Castle">
+          <img src="assets/img/crop_army.webp?v=2" width="1540" height="280" loading="lazy" alt="Close-up of the most-used army: troops, spells, heroes with equipment and pets, Clan Castle">
           <div class="part__text"><span class="part__n">03</span><div><h3>Your army, ready to copy</h3><p>Your most-used army with heroes, pets and equipment, and a button that opens it in the game.</p></div></div>
         </article>
       </div>
       <article class="part part--tall reveal">
-        <img src="assets/img/group_table.webp" width="1600" height="1600" loading="lazy" alt="A Legend II group table with the promotion line">
+        <img src="assets/img/group_table.webp?v=2" width="1600" height="1600" loading="lazy" alt="A Legend II group table with the promotion line">
         <div class="part__text"><span class="part__n">04</span><div><h3>Your whole group</h3><p>Everyone in your group by rank, with the promotion line drawn in. Switch to offense or defense, or flip to last week.</p></div></div>
       </article>
     </div>
     <div class="legend1 reveal">
-      <img src="assets/img/legend1_battle_log.webp" width="1600" height="944" loading="lazy" alt="The Legend I daily battle log card">
+      <div class="legend1__shot">
+        <img src="assets/img/final_rank.webp?v=2" width="1600" height="1210" loading="lazy" alt="The projected final rank card: expected total, promotion chance and likely finish">
+      </div>
       <div class="legend1__text">
-        <h3>Legend I gets its own daily card</h3>
-        <p>Legend I plays by the day, so its card shows today's eight attacks and defenses, your rank and trophies, and where you finished yesterday.</p>
+        <h3>See where you'll finish</h3>
+        <p>Tap “Projected final rank” in Legend II or III. Raven fills in the battles still to come, for you and everyone in your group, and shows your likely total, finish and promotion chance.</p>
+        <p class="legend1__note">A beta estimate that changes as the week goes on. Below Legend III you get your projected trophies instead.</p>
       </div>
     </div>
+    <div class="legend1 legend1--flip reveal">
+      <div class="legend1__shot">
+        <img src="assets/img/legend1_past_day.webp?v=2" width="1600" height="1264" loading="lazy" alt="A Legend I battle log for day 9 of the season, with all eight attacks and defenses">
+      </div>
+      <div class="legend1__text">
+        <h3>Legend I, day by day</h3>
+        <p>Legend I resets every day, so it gets a daily card: eight attacks, eight defenses, your rank and how the day ended. Pick any day of the season from the list.</p>
+        <div class="dmenu" aria-hidden="true">
+          <div class="dselect"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M7 2h2v2h6V2h2v2h3v17H4V4h3V2Zm11 8H6v9h12v-9Z"/></svg><span>Day 9 · 8–9 Dec · +132</span><svg class="dselect__arrow" viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" d="m6 9 6 6 6-6"/></svg></div>
+          <ul class="dmenu__list">
+            <li><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M7 2h2v2h6V2h2v2h3v17H4V4h3V2Zm11 8H6v9h12v-9Z"/></svg>Day 13 · 12–13 Dec · today</li>
+            <li><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M7 2h2v2h6V2h2v2h3v17H4V4h3V2Zm11 8H6v9h12v-9Z"/></svg>Day 12 · 11–12 Dec · +48</li>
+            <li><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M7 2h2v2h6V2h2v2h3v17H4V4h3V2Zm11 8H6v9h12v-9Z"/></svg>Day 11 · 10–11 Dec · −21</li>
+            <li><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M7 2h2v2h6V2h2v2h3v17H4V4h3V2Zm11 8H6v9h12v-9Z"/></svg>Day 10 · 9–10 Dec · +96</li>
+            <li class="is-on"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M7 2h2v2h6V2h2v2h3v17H4V4h3V2Zm11 8H6v9h12v-9Z"/></svg>Day 9 · 8–9 Dec · +132</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROFILE: the hexagon card -->
+  <section class="section wrap armies profile" id="profile">
+    <div class="armies__copy reveal">
+      <p class="eyebrow">/profile</p>
+      <h2>Your whole account on one card.</h2>
+      <p>The hexagon shows how upgraded you are in six areas, measured against the maximum for your Town Hall. Under it: your past weeks, your ranked record and your favourite army with every level.</p>
+      <p class="profile__how">Heroes, pets, equipment and laboratory come straight from the game. For buildings and walls, copy your village data in the game's settings and paste it into <code>/village</code>.</p>
+    </div>
+    <figure class="shot reveal"><img src="assets/img/profile.webp?v=2" width="1600" height="1966" loading="lazy" alt="A player profile card: this week, a hexagon of upgrade progress, league history, ranked record and favourite army"></figure>
   </section>
 
   <!-- LEADERBOARDS: best attackers and best defenders, side by side -->
@@ -140,15 +178,30 @@
       <div class="boards">
         <figure class="boardcard reveal">
           <figcaption><span class="boardcard__title">Best attackers</span><span class="boardcard__sub">Total attack trophies this week</span></figcaption>
-          <img src="assets/img/leaderboard_offense.webp" width="1600" height="1600" loading="lazy" alt="Legend III offense leaderboard: the week's best attackers by total attack trophies">
+          <img src="assets/img/leaderboard_offense.webp?v=2" width="1600" height="1600" loading="lazy" alt="Legend III offense leaderboard: the week's best attackers by total attack trophies">
         </figure>
         <figure class="boardcard reveal">
-          <figcaption><span class="boardcard__title">Best defenders</span><span class="boardcard__sub">Trophies per defense, +40 defenses hidden</span></figcaption>
-          <img src="assets/img/leaderboard_defense.webp" width="1600" height="1600" loading="lazy" alt="Legend III defense leaderboard with players who had a +40 defense hidden">
+          <figcaption><span class="boardcard__title">Best defenders</span><span class="boardcard__sub">Total defense trophies, +40 defenses hidden</span></figcaption>
+          <img src="assets/img/leaderboard_defense.webp?v=2" width="1600" height="1600" loading="lazy" alt="Legend III defense leaderboard with players who had a +40 defense hidden">
         </figure>
       </div>
-      <p class="caption band__foot reveal">Also by trophies, for all 326,100 Legend III players, and for Legend I and II. Legend I: any day of the season.</p>
+      <p class="caption band__foot reveal">Also by trophies, for every Legend III player, and for Legend I and II. Pick any day of the Legend I season, or a past week in II and III.</p>
     </div>
+  </section>
+
+  <!-- SERVER LEADERBOARD: for server owners -->
+  <section class="section wrap armies server" id="server">
+    <div class="armies__copy reveal">
+      <p class="eyebrow">/server_leaderboard</p>
+      <h2>A leaderboard for your own server.</h2>
+      <p>Put your community's Legend I players on one board, in a channel you choose. It updates itself every hour and takes its colours from your server's icon.</p>
+      <ol class="steps">
+        <li><code>/server_leaderboard setup</code><span>Pick the channel, and a name if you like.</span></li>
+        <li><code>/server_leaderboard add_player</code><span>Add up to 30 Legend I players by tag.</span></li>
+      </ol>
+      <p class="caption">Setting it up needs the Manage Server permission. Anyone in the server can see the board.</p>
+    </div>
+    <figure class="shot reveal"><img src="assets/img/server_leaderboard.webp?v=2" width="1600" height="1214" loading="lazy" alt="A server leaderboard: ten Legend I players with trophies, global rank, offense, defense and net for the day"></figure>
   </section>
 
   <!-- LEAGUE STATS: one big showcase; TOP ARMIES: image-left split -->
@@ -160,20 +213,38 @@
       </div>
       <p>Promotion cutoffs across every group, the average trophies of players who really played their week, and the strategies the top 100 attackers are running.</p>
     </div>
-    <figure class="shot showcase__img reveal"><img src="assets/img/league_stats.webp" width="1800" height="1580" loading="lazy" alt="Legend II league stats: players counted, cutoffs, average total trophies and top strategies"></figure>
+    <figure class="shot showcase__img reveal"><img src="assets/img/league_stats.webp?v=2" width="1800" height="1180" loading="lazy" alt="Legend II league stats: players, promotion cutoffs, average offense and defense, 3-star rate and top strategies"></figure>
     <dl class="showcase__facts reveal">
       <div><dt>Cutoffs</dt><dd>The lowest and highest promotion line across every group.</dd></div>
-      <div><dt>Real averages</dt><dd>Only players who did all their attacks with at most two 0-star attacks.</dd></div>
+      <div><dt>3-star rate</dt><dd>How many of the league's attacks three-star, for the week and for each day.</dd></div>
       <div><dt>Top strategies</dt><dd>The main troops and equipment of the 100 best attackers, with 3-star rates.</dd></div>
     </dl>
   </section>
 
+  <!-- ARMIES: the meta, then the best attackers' armies -->
+  <section class="section wrap" id="armies">
+    <div class="showcase__head reveal">
+      <div>
+        <p class="eyebrow">/army_stats</p>
+        <h2>What's working right now.</h2>
+      </div>
+      <p>Every army type in the league, with how often it's used and how often it three-stars. Filter by one item, like the new Blizzard Axe, to see which armies make it work.</p>
+    </div>
+    <figure class="shot reveal"><img src="assets/img/army_meta_axe.webp?v=2" width="1800" height="877" loading="lazy" alt="The Legend I army meta filtered by the Blizzard Axe, sorted by 3-star rate"></figure>
+    <div class="components components--under reveal" aria-hidden="true">
+      <span class="dselect"><span>This season · best 3-star rate</span><svg class="dselect__arrow" viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" d="m6 9 6 6 6-6"/></svg></span>
+      <span class="dbtn">Filter: Blizzard Axe</span>
+      <span class="caption">Also for today or yesterday, and for Legend II and III.</span>
+    </div>
+  </section>
+
   <section class="section wrap armies">
-    <figure class="shot armies__img reveal"><img src="assets/img/top_armies.webp" width="1600" height="1244" loading="lazy" alt="Top 5 attackers with their armies and 3-star rates"></figure>
+    <figure class="shot armies__img reveal"><img src="assets/img/top_armies.webp?v=2" width="1600" height="1244" loading="lazy" alt="Top 5 attackers with their armies and 3-star rates"></figure>
     <div class="armies__copy reveal">
       <p class="eyebrow">/top_armies</p>
       <h2>Copy what the best are using.</h2>
       <p>The week's five best attackers, the army each one used most, and how often it three-stars. One tap opens the army in the game.</p>
+      <p class="profile__how">Looking for something specific? <code>/army_builder</code> finds the best attackers using the troops, spells, heroes or equipment you pick.</p>
     </div>
   </section>
 
@@ -196,6 +267,8 @@
         <button class="picker__item" role="option" aria-selected="false" data-cmd="village"><span class="picker__name">/village</span></button>
         <button class="picker__item" role="option" aria-selected="false" data-cmd="promotion_chance"><span class="picker__name">/promotion_chance</span></button>
         <button class="picker__item" role="option" aria-selected="false" data-cmd="army_stats"><span class="picker__name">/army_stats</span><span class="picker__arg">league</span></button>
+        <button class="picker__item" role="option" aria-selected="false" data-cmd="army_builder"><span class="picker__name">/army_builder</span><span class="picker__arg">with</span></button>
+        <button class="picker__item" role="option" aria-selected="false" data-cmd="server-leaderboard"><span class="picker__name">/server-leaderboard</span></button>
         <button class="picker__item" role="option" aria-selected="false" data-cmd="help"><span class="picker__name">/help</span></button>
       </div>
       <div class="cmdbox__detail">
@@ -210,9 +283,9 @@
             <div class="msg__main" id="cmd-out">
               <div class="msg__head"><span class="msg__name">Raven</span><span class="badge-app">APP</span><time class="msg__time">Today at 18:42</time></div>
               <h3 id="cmd-title">Your ranked week as a picture</h3>
-              <p id="cmd-text">Every attack and defense of the week, your averages against the promotion zone, your most-used army, and buttons for your group table and last week. Leave the tag out and it shows your linked account.</p>
+              <p id="cmd-text">Every attack and defense of the week, your averages against the promotion zone, your most-used army, and buttons for your group table, last week and your projected final rank. Leave the tag out and it shows your linked account.</p>
               <div class="reply__extra" id="cmd-extra" hidden></div>
-              <img class="reply__img" id="cmd-img" src="assets/img/battle_log.webp" width="1600" height="1210" loading="lazy" alt="What /battle_log shows">
+              <img class="reply__img" id="cmd-img" src="assets/img/battle_log.webp?v=2" width="1600" height="1210" loading="lazy" alt="What /battle_log shows">
               <p class="cmdbox__meta" id="cmd-meta">Every league · anyone can use it</p>
             </div>
           </div>
@@ -288,6 +361,6 @@
   </div>
 </footer>
 
-<script src="assets/js/site.js?v=20261212" defer></script>
+<script src="assets/js/site.js?v=20261213" defer></script>
 </body>
 </html>
