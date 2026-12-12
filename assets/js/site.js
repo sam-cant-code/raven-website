@@ -103,7 +103,7 @@
       title.textContent = c.title;
       text.textContent = c.text;
       meta.textContent = c.meta;
-      if (IMG[key]) { shot.src = "assets/img/" + IMG[key] + ".webp?v=" + (/arm/.test(IMG[key]) ? 3 : 2); shot.alt = "What /" + key + " shows"; shot.hidden = false;
+      if (IMG[key]) { shot.src = "assets/img/" + IMG[key] + ".webp?v=" + (/arm/.test(IMG[key]) ? 4 : 2); shot.alt = "What /" + key + " shows"; shot.hidden = false;
         shot.width = SIZE[IMG[key]][0]; shot.height = SIZE[IMG[key]][1]; }
       else { shot.hidden = true; }
       if (EXTRA[key]) { extra.innerHTML = EXTRA[key]; extra.hidden = false; }
