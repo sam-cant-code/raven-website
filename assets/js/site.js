@@ -65,8 +65,8 @@
     top_armies: "top_armies", army_stats: "army_meta", army_builder: "army_builder", "server-leaderboard": "server_leaderboard", history: "history", link: "", profile: "profile", village: "",
     promotion_chance: "promotion_chance", help: "" };
   // their sizes, so the page doesn't jump while one loads
-  var SIZE = { battle_log: [1600, 1210], leaderboard_offense: [1600, 1600], league_stats: [1800, 1180], top_armies: [1600, 1244],
-    army_meta: [1800, 877], army_builder: [1600, 734], server_leaderboard: [1600, 1214], history: [1600, 612],
+  var SIZE = { battle_log: [1600, 1210], leaderboard_offense: [1600, 1600], league_stats: [1800, 1180], top_armies: [1800, 1413],
+    army_meta: [2000, 1169], army_builder: [1800, 963], server_leaderboard: [1600, 1214], history: [1600, 612],
     profile: [1600, 1966], promotion_chance: [1600, 1143] };
   // replies that are text, with the bot's real wording (sample tag #2PP)
   var ONLY_YOU = '<p class="ephemeral"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 5C5.6 5 2 12 2 12s3.6 7 10 7 10-7 10-7-3.6-7-10-7Zm0 11a4 4 0 1 1 0-8 4 4 0 0 1 0 8Z"/></svg>Only you can see this</p>';
@@ -103,7 +103,7 @@
       title.textContent = c.title;
       text.textContent = c.text;
       meta.textContent = c.meta;
-      if (IMG[key]) { shot.src = "assets/img/" + IMG[key] + ".webp?v=2"; shot.alt = "What /" + key + " shows"; shot.hidden = false;
+      if (IMG[key]) { shot.src = "assets/img/" + IMG[key] + ".webp?v=" + (/arm/.test(IMG[key]) ? 3 : 2); shot.alt = "What /" + key + " shows"; shot.hidden = false;
         shot.width = SIZE[IMG[key]][0]; shot.height = SIZE[IMG[key]][1]; }
       else { shot.hidden = true; }
       if (EXTRA[key]) { extra.innerHTML = EXTRA[key]; extra.hidden = false; }
