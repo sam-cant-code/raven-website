@@ -37,12 +37,13 @@
 
 <main class="legal wrap"><article class="legal__body">
 <h1>Privacy policy</h1>
-<p class="legal__date">Last updated 12 December 2026</p>
+<p class="legal__date">Last updated 13 December 2026</p>
 <p>Raven is a free, unofficial Discord bot that shows Clash of Clans ranked-battle stats.</p>
 <h2>What Raven stores</h2>
 <ul>
 <li><strong>Your Discord user ID</strong>, when you use <code>/link</code> (the Clash accounts you linked), are added to a server leaderboard, or look up a player (your latest searches, to suggest them again). Raven also keeps per-user counts of how often some features are used, to apply cooldowns and limits.</li>
 <li><strong>Server leaderboards</strong>: for a server that sets one up, the server's and channel's IDs, the board's name and who created it; for each member on it, their Discord user ID, display name, the link to their avatar and the Clash accounts shown.</li>
+<li><strong>Verified accounts</strong>, only when you use <code>/verify</code>: that the account is yours (your Discord user ID and the date). The game API token you enter is sent to Supercell's official API once to check it, and is not stored.</li>
 <li><strong>Village totals</strong>, only when you use <code>/village</code>: how far your buildings and walls are upgraded, your Town Hall level and the date. The village data you paste or attach is read once and not stored.</li>
 <li><strong>Command usage statistics</strong>: how many times each command is used per day and where (which server, or whether it was in a direct message with Raven or another DM or group chat). No message content is stored. To count unique users, Raven also keeps a hashed (one-way scrambled) version of your Discord user ID. The hash can't be turned back into your ID.</li>
 <li><strong>Public Clash of Clans data</strong> from Supercell's official API: player tags, names (and earlier names Raven has seen), leagues, trophies and ranked battles.</li>
@@ -56,7 +57,7 @@
 <li>Player tags and names, with earlier names: as long as Raven has other data about the player.</li>
 <li>Village totals: 180 days, or until you upload again.</li>
 <li>Your latest player searches: 30 days.</li>
-<li>Linked accounts: until you remove them with <code>/unlink</code>.</li>
+<li>Linked and verified accounts: until you remove them with <code>/unlink</code>.</li>
 <li>Server leaderboards: until an admin removes you from the board or removes the board.</li>
 </ul>
 <h2>Sharing</h2>
