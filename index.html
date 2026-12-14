@@ -89,7 +89,7 @@
   <section class="facts" aria-label="What Raven tracks">
     <div class="wrap facts__row">
       <div class="fact"><span class="fact__big">400,000+</span><span class="fact__label">Players tracked in total</span></div>
-      <div class="fact"><span class="fact__big">12,000+</span><span class="fact__label">Legend I players</span></div>
+      <div class="fact"><span class="fact__big">13,000+</span><span class="fact__label">Legend I players</span></div>
       <div class="fact"><span class="fact__big">84,000+</span><span class="fact__label">Legend II players</span></div>
       <div class="fact"><span class="fact__big">326,000+</span><span class="fact__label">Legend III players</span></div>
       <div class="fact"><span class="fact__big">Official API</span><span class="fact__label">Never touches your account</span></div>
@@ -194,14 +194,14 @@
     <div class="armies__copy reveal">
       <p class="eyebrow">/server_leaderboard</p>
       <h2>A leaderboard for your own server.</h2>
-      <p>Put your community's Legend I players on one board, in a channel you choose. It updates itself every hour and takes its colours from your server's icon.</p>
+      <p>Put your community's Legend I players on one board, in a channel you choose. It updates itself every hour and takes its colours from your server's icon. Anyone can refresh it or open a player's battle log.</p>
       <ol class="steps">
-        <li><code>/server_leaderboard setup</code><span>Pick the channel, and a name if you like.</span></li>
-        <li><code>/server_leaderboard add_player</code><span>Add up to 30 Legend I players by tag.</span></li>
+        <li><code>/manage_server_leaderboard</code><span>Opens a private panel for admins: add up to 30 Legend I players, pick the channel, change the title.</span></li>
+        <li><code>/server_leaderboard</code><span>Shows the board to anyone, in any channel.</span></li>
       </ol>
-      <p class="caption">Setting it up needs the Manage Server permission. Anyone in the server can see the board.</p>
+      <p class="caption">The panel needs the Manage Server permission. A gold tick marks accounts proven with <code>/verify</code>.</p>
     </div>
-    <figure class="shot reveal"><img src="assets/img/server_leaderboard.webp?v=2" width="1600" height="1214" loading="lazy" alt="A server leaderboard: ten Legend I players with trophies, global rank, offense, defense and net for the day"></figure>
+    <figure class="shot reveal"><img src="assets/img/server_leaderboard.webp?v=3" width="1600" height="1122" loading="lazy" alt="A server leaderboard: ten Legend I players with trophies, global rank, offense, defense and net for the day, some with the gold tick of a verified account"></figure>
   </section>
 
   <!-- LEAGUE STATS: one big showcase; TOP ARMIES: image-left split -->
@@ -230,20 +230,32 @@
       </div>
       <p>Every army type in the league, with how often it's used and how often it three-stars. Filter by one item, like the new Blizzard Axe, to see which armies make it work.</p>
     </div>
-    <figure class="shot reveal"><img src="assets/img/army_meta_axe.webp?v=4" width="2000" height="1169" loading="lazy" alt="The Legend I army meta filtered by the Blizzard Axe, sorted by 3-star rate"></figure>
+    <figure class="shot reveal"><img src="assets/img/army_meta_axe.webp?v=5" width="1800" height="1185" loading="lazy" alt="The Legend I army meta filtered by the Blizzard Axe, sorted by 3-star rate"></figure>
     <div class="components components--under reveal" aria-hidden="true">
       <span class="dselect"><span>This season · best 3-star rate</span><svg class="dselect__arrow" viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" d="m6 9 6 6 6-6"/></svg></span>
       <span class="dbtn">Filter: Blizzard Axe</span>
+      <span class="dbtn">Rarest armies</span>
       <span class="caption">Also for today or yesterday, and for Legend II and III.</span>
+    </div>
+    <div class="legend1 reveal">
+      <div class="legend1__shot">
+        <img src="assets/img/army_players.webp?v=5" width="1800" height="1186" loading="lazy" alt="The top four Legend I players using Electro Dragons, with their rank, trophies gained and exact armies">
+      </div>
+      <div class="legend1__text">
+        <h3>Pick an army, see who plays it best</h3>
+        <p>Choose an army from the list and Raven shows its top players, what they gained on their latest day and the exact army they used, ready to copy.</p>
+        <p style="margin-top:10px">The Videos button finds YouTube videos with a matching army link and tells you how close each one is.</p>
+        <p class="legend1__note">Videos are there for the most used armies.</p>
+      </div>
     </div>
   </section>
 
   <section class="section wrap armies">
-    <figure class="shot armies__img reveal"><img src="assets/img/top_armies.webp?v=4" width="1800" height="1413" loading="lazy" alt="Top 5 attackers with their armies and 3-star rates"></figure>
+    <figure class="shot armies__img reveal"><img src="assets/img/top_armies.webp?v=5" width="1800" height="1189" loading="lazy" alt="Five of the top ten attackers with their armies and 3-star rates"></figure>
     <div class="armies__copy reveal">
       <p class="eyebrow">/top_armies</p>
       <h2>Copy what the best are using.</h2>
-      <p>The week's five best attackers, the army each one used most, and how often it three-stars. One tap opens the army in the game.</p>
+      <p>The ten best attackers of a league, the army each one used most, and how often it three-stars. One tap opens the army in the game.</p>
       <p class="profile__how">Looking for something specific? <code>/army_builder</code> finds the best attackers using the troops, spells, heroes or equipment you pick.</p>
     </div>
   </section>
@@ -263,12 +275,14 @@
         <button class="picker__item" role="option" aria-selected="false" data-cmd="top_armies"><span class="picker__name">/top_armies</span><span class="picker__arg">league</span></button>
         <button class="picker__item" role="option" aria-selected="false" data-cmd="history"><span class="picker__name">/history</span><span class="picker__arg">tag</span></button>
         <button class="picker__item" role="option" aria-selected="false" data-cmd="link"><span class="picker__name">/link</span><span class="picker__arg">tag</span></button>
+        <button class="picker__item" role="option" aria-selected="false" data-cmd="verify"><span class="picker__name">/verify</span></button>
         <button class="picker__item" role="option" aria-selected="false" data-cmd="profile"><span class="picker__name">/profile</span><span class="picker__arg">tag</span></button>
         <button class="picker__item" role="option" aria-selected="false" data-cmd="village"><span class="picker__name">/village</span></button>
         <button class="picker__item" role="option" aria-selected="false" data-cmd="promotion_chance"><span class="picker__name">/promotion_chance</span></button>
         <button class="picker__item" role="option" aria-selected="false" data-cmd="army_stats"><span class="picker__name">/army_stats</span><span class="picker__arg">league</span></button>
         <button class="picker__item" role="option" aria-selected="false" data-cmd="army_builder"><span class="picker__name">/army_builder</span><span class="picker__arg">with</span></button>
-        <button class="picker__item" role="option" aria-selected="false" data-cmd="server-leaderboard"><span class="picker__name">/server-leaderboard</span></button>
+        <button class="picker__item" role="option" aria-selected="false" data-cmd="server_leaderboard"><span class="picker__name">/server_leaderboard</span></button>
+        <button class="picker__item" role="option" aria-selected="false" data-cmd="manage_server_leaderboard"><span class="picker__name">/manage_server_leaderboard</span></button>
         <button class="picker__item" role="option" aria-selected="false" data-cmd="help"><span class="picker__name">/help</span></button>
       </div>
       <div class="cmdbox__detail">
@@ -316,6 +330,10 @@
         <p>The game only lists your last 50 battles, normal ones included. Raven saves Legend players' battles, and those of linked accounts in lower leagues, as it checks them. Battles from before that can't be recovered.</p>
       </details>
       <details>
+        <summary>What does the gold tick mean?</summary>
+        <p>The player proved the account is theirs. Run <code>/verify</code> and enter the API token from the game's settings. Raven checks it with Supercell once and doesn't save it. It never needs your password.</p>
+      </details>
+      <details>
         <summary>How many players get promoted?</summary>
         <p>Per group: Legend II promotes the top 3% and demotes the bottom 15%. Legend III promotes the top 5% and demotes the bottom 15%.</p>
       </details>
@@ -352,7 +370,6 @@
     <nav class="footer__links" aria-label="Footer">
       <a href="https://discord.com/oauth2/authorize?client_id=1508488252687126620">Add to Discord</a>
       <a href="https://discord.gg/dnsnMEA8Y4">Support server</a>
-      <a href="https://github.com/sam-cant-code/raven-discord-bot">Docs</a>
       <a href="privacy.html">Privacy</a>
       <a href="terms.html">Terms</a>
       <a href="#" class="js-coffee" hidden>Support Raven</a>
@@ -361,6 +378,6 @@
   </div>
 </footer>
 
-<script src="assets/js/site.js?v=20261213c" defer></script>
+<script src="assets/js/site.js?v=20261214" defer></script>
 </body>
 </html>
