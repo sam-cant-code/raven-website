@@ -16,7 +16,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..110,400..700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/css/site.css?v=20261214s">
+<link rel="stylesheet" href="assets/css/site.css?v=20261221a">
 <link rel="icon" href="assets/img/favicon.png" type="image/png">
 <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
 </head>
@@ -35,13 +35,10 @@
     <a class="brand" href="#main"><img src="assets/img/avatar.webp" alt="" width="256" height="256">Raven</a>
     <nav class="top__links" aria-label="Main">
       <a href="#battle-log">Battle logs</a>
-      <a href="#profile">Profile</a>
       <a href="#leaderboards">Leaderboards</a>
-      <a href="#server">For servers</a>
       <a href="#armies">Armies</a>
       <a href="#videos">Videos</a>
       <a href="#commands">Commands</a>
-      <a href="#faq">Questions</a>
     </nav>
     <div class="top__end">
     <a class="btn btn--main btn--small" href="https://discord.com/oauth2/authorize?client_id=1508488252687126620">Add to Discord</a>
@@ -49,13 +46,10 @@
       <summary aria-label="Menu"><svg class="icon menu__bars" aria-hidden="true"><use href="#i-menu"/></svg><svg class="icon menu__x" aria-hidden="true"><use href="#i-close"/></svg></summary>
       <nav aria-label="Main">
       <a href="#battle-log">Battle logs</a>
-      <a href="#profile">Profile</a>
       <a href="#leaderboards">Leaderboards</a>
-      <a href="#server">For servers</a>
       <a href="#armies">Armies</a>
       <a href="#videos">Videos</a>
       <a href="#commands">Commands</a>
-      <a href="#faq">Questions</a>
       </nav>
     </details>
     </div>
@@ -82,7 +76,7 @@
           <img class="dc__face" src="assets/img/avatar.webp" alt="" width="256" height="256">
           <p class="dc__who">Raven <span class="dc__app">APP</span> <time>Today at 18:42</time></p>
           <div class="dc__answer">
-            <a class="card" href="assets/img/battle_log.webp?v=2" data-view><img src="assets/img/battle_log.webp?v=2" width="1600" height="1210" alt="Battle log of a Legend II week: every attack and defense, the averages against the promotion zone and the most-used army"></a><div class="dc__row" aria-hidden="true"><span class="dc__btn">Group table</span><span class="dc__btn">Last week</span><span class="dc__btn">Copy army</span><span class="dc__btn dc__btn--main">Projected final rank (beta)</span></div>
+            <a class="card" href="assets/img/battle_log.webp?v=2" data-view><img src="assets/img/battle_log.webp?v=2" width="1600" height="1210" alt="Battle log of a Legend II week: every attack and defense, the averages against the promotion zone and the most-used army"></a><div class="dc__row" aria-hidden="true"><span class="dc__btn">Group table</span><span class="dc__btn">Last week</span><span class="dc__btn">Copy army</span><span class="dc__btn dc__btn--main">Projected finish (beta)</span></div>
           </div>
         </div>
       </div>
@@ -97,6 +91,20 @@
       <p class="note">Raven already follows all of them through Supercell's official API. You don't need to sign up to look someone up.</p>
     </div>
     </div>
+  </section>
+
+  <section class="sec wrap" id="demo">
+    <div class="sec__head">
+      <h2>See Raven in 90 seconds</h2>
+      <a class="run" href="https://www.youtube.com/watch?v=ZHDdNEeQPno">Watch on YouTube</a>
+    </div>
+    <div class="demo" data-yt="ZHDdNEeQPno">
+      <button class="demo__play" type="button" aria-label="Play the Raven demo video">
+        <img src="assets/img/demo_poster.webp" width="1920" height="1080" loading="lazy" alt="A frame of the demo video: a Legend I battle log, every battle of the day">
+        <span class="demo__btn" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z"/></svg></span>
+      </button>
+    </div>
+    <p class="note">Real stats from the bot, some player names changed. The video plays from YouTube.</p>
   </section>
 
   <section class="sec wrap" id="battle-log">
@@ -121,7 +129,7 @@
     <div class="pair">
       <figure><a class="card" href="assets/img/group_table.webp?v=2" data-view><img src="assets/img/group_table.webp?v=2" width="1600" height="1600" loading="lazy" alt="Legend II group table with the promotion line after rank three"></a>
         <figcaption><h3>Your whole group</h3><p>Everyone by rank, with the promotion line drawn in. Also by offense, by defense, or for last week.</p></figcaption></figure>
-      <figure><a class="card" href="assets/img/final_rank.webp?v=2" data-view><img src="assets/img/final_rank.webp?v=2" width="1600" height="1210" loading="lazy" alt="Projected final rank: expected total, promotion chance and likely finish"></a>
+      <figure><a class="card" href="assets/img/final_rank.webp?v=2" data-view><img src="assets/img/final_rank.webp?v=2" width="1600" height="1210" loading="lazy" alt="Projected finish: expected total, promotion chance and likely finish"></a>
         <figcaption><h3>Where you'll probably finish</h3><p>In Legend II and III, Raven plays out the rest of the week for your whole group. You get a likely total, rank and promotion chance. It's a beta estimate; in lower leagues you get projected trophies.</p></figcaption></figure>
     </div>
     <div class="grid day">
@@ -133,6 +141,20 @@
           <p class="dc__pick">Day 9 · 8–9 Dec <svg class="icon" aria-hidden="true"><use href="#i-down"/></svg></p>
           <ul class="dc__list"><li><span>Day 13 · 12–13 Dec</span><span>today</span></li><li><span>Day 12 · 11–12 Dec</span><span>+48</span></li><li><span>Day 11 · 10–11 Dec</span><span>−21</span></li><li><span>Day 10 · 9–10 Dec</span><span>+96</span></li><li data-on><span>Day 9 · 8–9 Dec</span><span>+132</span></li></ul>
         </div>
+      </div>
+    </div>
+    <div class="grid more">
+      <div class="beside__copy"><div>
+        <h3>The whole season in one graph</h3>
+        <p>Every day of a Legend I season, with your rank and where you'll probably finish. The dotted lines show when a player changed their army: the item that went, and the one that came. Gold means a new army.</p>
+      </div></div>
+      <div class="beside__card"><a class="card" href="assets/img/season.webp?v=1" data-view><img src="assets/img/season.webp?v=1" width="1800" height="1180" loading="lazy" alt="Legend I season graph with the trophies of each day and dotted lines where the player changed equipment, a pet or the whole army"></a></div>
+    </div>
+    <div class="grid day more">
+      <div class="day__card"><a class="card" href="assets/img/opponents.webp?v=1" data-view><img src="assets/img/opponents.webp?v=1" width="1600" height="1628" loading="lazy" alt="Every opponent of a Legend II week with name, tag, stars, destruction and trophies, attacks on the left, defenses on the right"></a></div>
+      <div class="day__copy">
+        <h3>Who you attacked, and who attacked you</h3>
+        <p>The Opponents button lists every player you fought this week, with their tag. Pick one to open their battle log. Only you see it.</p>
       </div>
     </div>
   </section>
@@ -216,15 +238,15 @@
 
   <section class="sec wrap" id="videos">
     <div class="sec__head">
-      <h2>Videos of the army you picked</h2>
-      <a class="run" href="#commands" data-cmd="army_stats">/army_stats</a>
+      <h2>Videos of the army you want to learn</h2>
+      <a class="run" href="#commands" data-cmd="learn">/learn</a>
     </div>
-    <p class="sec__intro">Open an army's top players and press Videos: Raven shows the three YouTube videos whose army is closest to theirs, for the most used armies of the Legend leagues.</p>
+    <p class="sec__intro">Type an army and Raven shows up to nine YouTube videos that play it, the ones closest to what the top Legend I players use first. There's also a Videos button on the top players of an army in <a class="run" href="#commands" data-cmd="army_stats">/army_stats</a>.</p>
     <div class="wide"><a class="card" href="assets/img/army_videos.webp?v=1" data-view><img src="assets/img/army_videos.webp?v=1" width="1800" height="1186" loading="lazy" alt="Three YouTube videos for Electro Dragon armies, each with how much of its army is the same as a top player's"></a></div>
     <dl class="terms terms--row">
       <div><dt>How close it really is</dt><dd>The percentage compares the whole army: troops, spells, heroes, equipment, pets, siege machine and Clan Castle.</dd></div>
-      <div><dt>Whose army it is</dt><dd>Each video names the player on the card whose army it matches best.</dd></div>
-      <div><dt>Watch it, then copy it</dt><dd>One button opens the video, another opens the army from that video in the game. Raven looks for new videos every day.</dd></div>
+      <div><dt>Whose army it is</dt><dd>Each video names the Legend I player whose army it matches best. At 100%, it's exactly the same army.</dd></div>
+      <div><dt>Watch it, then copy it</dt><dd>One button opens the video, another opens the army from that video in the game. New videos come in every day.</dd></div>
     </dl>
   </section>
 
@@ -246,6 +268,7 @@
         <button type="button" role="tab" id="tab-league_stats" aria-controls="cmd" aria-selected="false" tabindex="-1" data-cmd="league_stats">/league_stats</button>
         <button type="button" role="tab" id="tab-promotion_chance" aria-controls="cmd" aria-selected="false" tabindex="-1" data-cmd="promotion_chance">/promotion_chance</button>
         <p class="cmds__group">Armies</p>
+        <button type="button" role="tab" id="tab-learn" aria-controls="cmd" aria-selected="false" tabindex="-1" data-cmd="learn">/learn</button>
         <button type="button" role="tab" id="tab-army_stats" aria-controls="cmd" aria-selected="false" tabindex="-1" data-cmd="army_stats">/army_stats</button>
         <button type="button" role="tab" id="tab-top_armies" aria-controls="cmd" aria-selected="false" tabindex="-1" data-cmd="top_armies">/top_armies</button>
         <button type="button" role="tab" id="tab-army_builder" aria-controls="cmd" aria-selected="false" tabindex="-1" data-cmd="army_builder">/army_builder</button>
@@ -259,7 +282,7 @@
         <select id="cmd-pick">
           <optgroup label="Players"><option value="battle_log">/battle_log</option><option value="profile">/profile</option><option value="history">/history</option><option value="village">/village</option><option value="link">/link</option><option value="verify">/verify</option></optgroup>
           <optgroup label="Leagues"><option value="leaderboard">/leaderboard</option><option value="league_stats">/league_stats</option><option value="promotion_chance">/promotion_chance</option></optgroup>
-          <optgroup label="Armies"><option value="army_stats">/army_stats</option><option value="top_armies">/top_armies</option><option value="army_builder">/army_builder</option></optgroup>
+          <optgroup label="Armies"><option value="learn">/learn</option><option value="army_stats">/army_stats</option><option value="top_armies">/top_armies</option><option value="army_builder">/army_builder</option></optgroup>
           <optgroup label="Servers"><option value="server_leaderboard">/server_leaderboard</option><option value="manage_server_leaderboard">/manage_server_leaderboard</option><option value="help">/help</option></optgroup>
         </select>
       </div>
@@ -316,6 +339,9 @@
       <a class="brand" href="#main"><img src="assets/img/avatar.webp" alt="" width="256" height="256" loading="lazy">Raven</a>
       <nav aria-label="Footer">
         <a href="https://discord.com/oauth2/authorize?client_id=1508488252687126620">Add to Discord</a>
+        <a href="#profile">Profile</a>
+        <a href="#server">For servers</a>
+        <a href="#faq">Questions</a>
         <a href="https://discord.gg/dnsnMEA8Y4">Support server</a>
         <a href="privacy.html">Privacy</a>
         <a href="terms.html">Terms</a>
@@ -330,6 +356,6 @@
   <div class="viewer__bar"><p id="viewer-what"></p><button class="viewer__close" type="button">Close</button></div>
   <div class="viewer__stage"><img id="viewer-img" alt=""></div>
 </dialog>
-<script src="assets/js/site.js?v=20261214s" defer></script>
+<script src="assets/js/site.js?v=20261221a" defer></script>
 </body>
 </html>

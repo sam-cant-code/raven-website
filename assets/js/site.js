@@ -28,6 +28,8 @@
       text: "Player numbers, promotion cutoffs across every group, the averages of players who really played their week, the three-star rate for each day and the top strategies." },
     promotion_chance: { title: "Would these numbers promote?", meta: "Legend II and III", card: card("promotion_chance", 1600, 1143),
       text: "A map of attack and defense trophies: how often players with those numbers were promoted, with your own square marked." },
+    learn: { title: "Videos of any army", meta: "For everyone in the channel", card: card("army_videos", 1800, 1186, 1),
+      text: "Start typing an army and pick one. Up to nine YouTube videos, how much of each army is the same as a top player's, and buttons to watch it or copy its army." },
     army_stats: { title: "The army meta", meta: "Legend I, II and III", card: card("army_meta", 1800, 1185, 5),
       text: "Every army type with its share of attacks, three-star rate and number of players. Pick one to see its top players, copy their exact armies and find matching YouTube videos." },
     top_armies: { title: "The best attackers and their armies", meta: "One league, or all of them", card: card("top_armies", 1800, 1189, 5),
@@ -67,7 +69,11 @@
       byId("cmd-title").textContent = c.title;
       byId("cmd-text").textContent = c.text;
       byId("cmd-meta").textContent = c.meta;
-      byId("cmd-used").textContent = "/" + name;
+      var used = byId("cmd-used");
+      used.textContent = "/" + name;
+      used.classList.remove("pulse");                    // a short pulse: this is the one you picked
+      void used.offsetWidth;
+      used.classList.add("pulse");
       byId("cmd-reply").innerHTML = c.said || '<a class="card" href="' + c.card.src + '" data-view><img src="' + c.card.src +
         '" width="' + c.card.w + '" height="' + c.card.h + '" alt="What /' + name + ' shows"></a>';
     };
@@ -76,6 +82,13 @@
       var t = e.target.closest("[role=tab]");
       if (t) { show(t.dataset.cmd); }
     });
+    // the picture is on its way before the click, so the answer is there at once
+    var early = function (e) {
+      var t = e.target.closest && e.target.closest("[role=tab]"), c = t && COMMANDS[t.dataset.cmd];
+      if (c && c.card && !c.ready) { c.ready = new Image(); c.ready.src = c.card.src; }
+    };
+    list.addEventListener("pointerover", early);
+    list.addEventListener("focusin", early);
     list.addEventListener("keydown", function (e) {
       var at = tabs.indexOf(document.activeElement);
       var to = { ArrowDown: at + 1, ArrowUp: at - 1, Home: 0, End: tabs.length - 1 }[e.key];
@@ -99,19 +112,75 @@
   var viewer = byId("viewer");
   if (viewer && viewer.showModal) {
     var big = byId("viewer-img");
+    var calm = window.matchMedia("(prefers-reduced-motion: reduce)");
+    var from = null;                                     // the card that grew into the viewer
+
+    // the same picture grows from its place on the page into the viewer, and back. Browsers without view transitions, and
+    // people who turned animations off, get the viewer right away
+    var grow = function (a, change, opening) {
+      var small = a && a.querySelector("img");
+      if (!small || !document.startViewTransition || calm.matches) { change(); return; }
+      (opening ? small : big).style.viewTransitionName = "card";
+      var t = document.startViewTransition(function () {
+        small.style.viewTransitionName = big.style.viewTransitionName = "";
+        change();
+        (opening ? big : small).style.viewTransitionName = "card";
+        return opening && big.decode ? big.decode().catch(function () {}) : undefined;
+      });
+      t.finished.finally(function () { small.style.viewTransitionName = big.style.viewTransitionName = ""; });
+    };
+    var shut = function () { grow(from, function () { viewer.close(); }, false); };
     document.addEventListener("click", function (e) {
       var a = e.target.closest("a[data-view]");
       if (!a || e.ctrlKey || e.metaKey || e.shiftKey) { return; }
       e.preventDefault();
-      big.src = a.href;
-      big.alt = byId("viewer-what").textContent = a.querySelector("img").alt;
-      viewer.showModal();
-      viewer.querySelector(".viewer__stage").scrollTo(0, 0);
+      from = a;
+      grow(a, function () {
+        big.src = a.href;
+        big.alt = byId("viewer-what").textContent = a.querySelector("img").alt;
+        viewer.showModal();
+        viewer.querySelector(".viewer__stage").scrollTo(0, 0);
+      }, true);
     });
     viewer.addEventListener("click", function (e) {
-      if (e.target.closest(".viewer__close") || e.target.classList.contains("viewer__stage")) { viewer.close(); }
+      if (e.target.closest(".viewer__close") || e.target.classList.contains("viewer__stage")) { shut(); }
     });
+    viewer.addEventListener("cancel", function (e) { e.preventDefault(); shut(); });      // Escape
     viewer.addEventListener("close", function () { big.removeAttribute("src"); });
+
+    // on a phone the picture gives a little when it's pulled past its edge, and springs back
+    var stage = viewer.querySelector(".viewer__stage"), start = null;
+    var pull = function (d) { return Math.sign(d) * 90 * (1 - 1 / (Math.abs(d) / 220 + 1)); };      // less and less, 90 px at most
+    stage.addEventListener("touchstart", function (e) {
+      start = e.touches.length === 1 && !calm.matches ? { x: e.touches[0].clientX, y: e.touches[0].clientY } : null;
+      big.style.transition = "none";
+    }, { passive: true });
+    stage.addEventListener("touchmove", function (e) {
+      if (!start) { return; }
+      var dx = e.touches[0].clientX - start.x, dy = e.touches[0].clientY - start.y;
+      var endX = stage.scrollWidth - stage.clientWidth - 1, endY = stage.scrollHeight - stage.clientHeight - 1;
+      var x = (dx > 0 && stage.scrollLeft <= 0) || (dx < 0 && stage.scrollLeft >= endX) ? pull(dx) : 0;
+      var y = (dy > 0 && stage.scrollTop <= 0) || (dy < 0 && stage.scrollTop >= endY) ? pull(dy) : 0;
+      big.style.transform = x || y ? "translate(" + x.toFixed(1) + "px," + y.toFixed(1) + "px)" : "";
+    }, { passive: true });
+    ["touchend", "touchcancel"].forEach(function (n) {
+      stage.addEventListener(n, function () { start = null; big.style.transition = big.style.transform = ""; }, { passive: true });
+    });
+  }
+
+  // ---- cards are uncovered from the top, once, as they come into view (those on screen at the start just stand there)
+  if (window.IntersectionObserver && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    var eye = new IntersectionObserver(function (seen) {
+      seen.forEach(function (s) {
+        if (!s.isIntersecting) { return; }
+        eye.unobserve(s.target);
+        s.target.classList.add("is-in");
+        setTimeout(function () { s.target.classList.remove("is-covered", "is-in"); }, 700);
+      });
+    }, { rootMargin: "0px 0px -12% 0px" });
+    Array.prototype.forEach.call(document.querySelectorAll("main .card"), function (c) {
+      if (c.getBoundingClientRect().top > window.innerHeight && !c.closest("#cmd")) { c.classList.add("is-covered"); eye.observe(c); }
+    });
   }
 
   // ---- phone menu: closes after a choice, on Escape and on a tap beside it
@@ -125,3 +194,17 @@
     });
   }
 })();
+
+// the demo video (2026-12-21): YouTube (privacy-enhanced) only loads when someone presses play
+document.querySelectorAll(".demo[data-yt]").forEach(function (box) {
+  var btn = box.querySelector(".demo__play");
+  if (!btn) return;
+  btn.addEventListener("click", function () {
+    var f = document.createElement("iframe");
+    f.src = "https://www.youtube-nocookie.com/embed/" + box.dataset.yt + "?autoplay=1&rel=0&modestbranding=1";
+    f.title = "Raven demo video";
+    f.allow = "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture";
+    f.allowFullscreen = true;
+    box.replaceChildren(f);
+  });
+});

@@ -11,3 +11,9 @@
   [headers.values]
     X-Content-Type-Options = "nosniff"
     Referrer-Policy = "strict-origin-when-cross-origin"
+
+# the short invite link (2026-12-21): ravenclashbot.netlify.app/invite -> the bot's Discord invite
+[[redirects]]
+  from = "/invite"
+  to = "https://discord.com/oauth2/authorize?client_id=1508488252687126620"
+  status = 302
