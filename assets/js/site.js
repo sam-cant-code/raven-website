@@ -125,3 +125,17 @@
     });
   }
 })();
+
+// the demo video (2026-12-21): YouTube (privacy-enhanced) only loads when someone presses play
+document.querySelectorAll(".demo[data-yt]").forEach(function (box) {
+  var btn = box.querySelector(".demo__play");
+  if (!btn) return;
+  btn.addEventListener("click", function () {
+    var f = document.createElement("iframe");
+    f.src = "https://www.youtube-nocookie.com/embed/" + box.dataset.yt + "?autoplay=1&rel=0&modestbranding=1";
+    f.title = "Raven demo video";
+    f.allow = "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture";
+    f.allowFullscreen = true;
+    box.replaceChildren(f);
+  });
+});
