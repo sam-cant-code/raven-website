@@ -12,8 +12,15 @@
     X-Content-Type-Options = "nosniff"
     Referrer-Policy = "strict-origin-when-cross-origin"
 
-# the short invite link (2026-12-21): ravenclashbot.netlify.app/invite -> the bot's Discord invite
+# the short invite link (2026-12-21): ravenstats.xyz/invite -> the bot's Discord invite
 [[redirects]]
   from = "/invite"
   to = "https://discord.com/oauth2/authorize?client_id=1508488252687126620"
   status = 302
+
+# the old address (2026-12-26): everything on ravenclashbot.netlify.app moves to ravenstats.xyz, same page
+[[redirects]]
+  from = "https://ravenclashbot.netlify.app/*"
+  to = "https://ravenstats.xyz/:splat"
+  status = 301
+  force = true
