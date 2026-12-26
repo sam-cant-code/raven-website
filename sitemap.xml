@@ -1,6 +1,11 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>https://ravenstats.xyz/</loc><lastmod>2026-12-26</lastmod><priority>1.0</priority></url>
+  <url><loc>https://ravenstats.xyz/battle-log</loc><lastmod>2026-12-26</lastmod><priority>0.8</priority></url>
+  <url><loc>https://ravenstats.xyz/promotion-chance</loc><lastmod>2026-12-26</lastmod><priority>0.8</priority></url>
+  <url><loc>https://ravenstats.xyz/army-stats</loc><lastmod>2026-12-26</lastmod><priority>0.8</priority></url>
+  <url><loc>https://ravenstats.xyz/leaderboards</loc><lastmod>2026-12-26</lastmod><priority>0.8</priority></url>
+  <url><loc>https://ravenstats.xyz/legend-1</loc><lastmod>2026-12-26</lastmod><priority>0.8</priority></url>
   <url><loc>https://ravenstats.xyz/privacy.html</loc><lastmod>2026-12-26</lastmod><priority>0.3</priority></url>
   <url><loc>https://ravenstats.xyz/terms.html</loc><lastmod>2026-12-26</lastmod><priority>0.3</priority></url>
 </urlset>
