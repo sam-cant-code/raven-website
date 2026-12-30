@@ -18,6 +18,12 @@
   to = "https://discord.com/oauth2/authorize?client_id=1508488252687126620"
   status = 302
 
+# ravenstats.xyz/add (2026-12-30): the same invite
+[[redirects]]
+  from = "/add"
+  to = "https://discord.com/oauth2/authorize?client_id=1508488252687126620"
+  status = 302
+
 # the old address (2026-12-26): everything on ravenclashbot.netlify.app moves to ravenstats.xyz, same page
 [[redirects]]
   from = "https://ravenclashbot.netlify.app/*"
