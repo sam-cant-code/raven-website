@@ -210,6 +210,24 @@
     </div>
   </section>
 
+  <section class="sec wrap" id="alerts">
+    <div class="sec__head">
+      <h2>Know the moment you're attacked</h2>
+      <a class="run" href="#commands" data-cmd="alerts">/alerts</a>
+    </div>
+    <div class="grid">
+      <div class="beside__copy"><div>
+        <p>Turn on attack DMs for your linked accounts and Raven messages you each time someone attacks you in a Legend league: who it was, the stars and destruction, the trophies, their rank and the exact army they used, with how their own day or week is going.</p>
+        <dl class="terms">
+          <div><dt>Buttons</dt><dd>Open the attacker's battle log, copy their army into the game, or turn the DMs off.</dd></div>
+          <div><dt>Off by default</dt><dd>Nothing is sent until you run <a class="run" href="#commands" data-cmd="alerts">/alerts</a> and turn it on, and only for accounts you linked with <a class="run" href="#commands" data-cmd="link">/link</a>.</dd></div>
+          <div><dt>Timing</dt><dd>Raven checks every 15 minutes or so in Legend I and about hourly in Legend II and III, so a DM can come a little after the attack.</dd></div>
+        </dl>
+      </div></div>
+      <div class="beside__card"><a class="card" href="assets/img/attack_dm.webp?v=1" data-view><img src="assets/img/attack_dm.webp?v=1" width="1134" height="554" loading="lazy" alt="An attack DM from Raven: Kaito attacked you, 2 stars, 87%, minus 16 trophies, the army they used, their offense today and buttons for their battle log, copying the army and turning DMs off"></a></div>
+    </div>
+  </section>
+
   <section class="sec wrap" id="league">
     <div class="sec__head">
       <h2>The league beyond your group</h2>
@@ -276,6 +294,7 @@
         <button type="button" role="tab" id="tab-village" aria-controls="cmd" aria-selected="false" tabindex="-1" data-cmd="village">/village</button>
         <button type="button" role="tab" id="tab-link" aria-controls="cmd" aria-selected="false" tabindex="-1" data-cmd="link">/link</button>
         <button type="button" role="tab" id="tab-verify" aria-controls="cmd" aria-selected="false" tabindex="-1" data-cmd="verify">/verify</button>
+        <button type="button" role="tab" id="tab-alerts" aria-controls="cmd" aria-selected="false" tabindex="-1" data-cmd="alerts">/alerts</button>
         <p class="cmds__group">Leagues</p>
         <button type="button" role="tab" id="tab-leaderboard" aria-controls="cmd" aria-selected="false" tabindex="-1" data-cmd="leaderboard">/leaderboard</button>
         <button type="button" role="tab" id="tab-league_stats" aria-controls="cmd" aria-selected="false" tabindex="-1" data-cmd="league_stats">/league_stats</button>
@@ -293,7 +312,7 @@
       <div class="cmds__pick">
         <label for="cmd-pick">Command</label>
         <select id="cmd-pick">
-          <optgroup label="Players"><option value="battle_log">/battle_log</option><option value="profile">/profile</option><option value="history">/history</option><option value="village">/village</option><option value="link">/link</option><option value="verify">/verify</option></optgroup>
+          <optgroup label="Players"><option value="battle_log">/battle_log</option><option value="profile">/profile</option><option value="history">/history</option><option value="village">/village</option><option value="link">/link</option><option value="verify">/verify</option><option value="alerts">/alerts</option></optgroup>
           <optgroup label="Leagues"><option value="leaderboard">/leaderboard</option><option value="league_stats">/league_stats</option><option value="triple_rate">/triple_rate</option><option value="promotion_chance">/promotion_chance</option><option value="demotion_chance">/demotion_chance</option></optgroup>
           <optgroup label="Armies"><option value="army_stats">/army_stats</option><option value="learn">/learn</option></optgroup>
           <optgroup label="Servers"><option value="server_leaderboard">/server_leaderboard</option><option value="manage_server_leaderboard">/manage_server_leaderboard</option><option value="help">/help</option></optgroup>
